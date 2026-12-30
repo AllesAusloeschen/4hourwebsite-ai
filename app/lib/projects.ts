@@ -4,7 +4,7 @@ export const recentProjects = [
     title: "fiorellard.com",
     category: "Nutrition Practice",
     url: "https://fiorellard.com",
-    screenshot: "/portfolio-fiorellard.png",
+    screenshot: "/portfolio-fiorellard-home.png",
     description:
       "One site for three groups: clients who want to book, doctors who want to refer, and producers looking for a nutrition expert.",
   },

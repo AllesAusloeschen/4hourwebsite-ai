@@ -26,7 +26,6 @@ type CaseStudy = {
   category: string;
   url: string;
   screenshot: string;
-  note?: string;
   sections: { heading: string; text: string }[];
 };
 
@@ -35,8 +34,7 @@ const caseStudies: CaseStudy[] = [
     title: "fiorellard.com",
     category: "Nutrition Practice",
     url: "https://fiorellard.com",
-    screenshot: "/portfolio-fiorellard.png",
-    note: "Built for my partner's practice.",
+    screenshot: "/portfolio-fiorellard-home.png",
     sections: [
       {
         heading: "What they needed",
@@ -53,7 +51,6 @@ const caseStudies: CaseStudy[] = [
     category: "Online Program",
     url: "https://glp1stability.com",
     screenshot: "/portfolio-glp1stability.png",
-    note: "Also built for my partner's practice.",
     sections: [
       {
         heading: "What they needed",
@@ -140,12 +137,6 @@ export default function PortfolioPage() {
                 <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-4">
                   {study.title}
                 </h2>
-
-                {study.note && (
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-                    {study.note}
-                  </p>
-                )}
 
                 <div className="space-y-4 mb-6">
                   {study.sections.map((section) => (
