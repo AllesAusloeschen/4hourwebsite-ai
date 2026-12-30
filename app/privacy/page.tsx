@@ -51,10 +51,10 @@ const services = [
 export default function PrivacyPage() {
   return (
     <>
-      <section className="py-20 sm:py-24 gradient-bg-subtle">
+      <section className="py-20 sm:py-24 bg-tint">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center animate-fade-in-up">
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">
-            Privacy <span className="gradient-text">Policy</span>
+            Privacy <span className="text-primary">Policy</span>
           </h1>
           <p className="mt-6 text-sm text-muted-foreground">
             Last updated December 30, 2026

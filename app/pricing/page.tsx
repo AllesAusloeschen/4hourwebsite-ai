@@ -103,11 +103,11 @@ export default function PricingPage() {
   return (
     <>
       {/* Hero */}
-      <section className="py-20 sm:py-24 gradient-bg-subtle">
+      <section className="py-20 sm:py-24 bg-tint">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center animate-fade-in-up">
             <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">
-              Simple <span className="gradient-text">pricing</span>
+              Simple <span className="text-primary">pricing</span>
             </h1>
             <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
               One price for the build. You own everything.
@@ -121,6 +121,7 @@ export default function PricingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-xl lg:max-w-5xl mx-auto">
             <PricingCard
+              headingLevel="h2"
               name="Starter"
               price="$499"
               tagline="For a simple, professional site."
@@ -135,6 +136,7 @@ export default function PricingPage() {
               ]}
             />
             <PricingCard
+              headingLevel="h2"
               name="Premium"
               price="$999"
               tagline="For businesses that want more leads."
@@ -150,6 +152,7 @@ export default function PricingPage() {
               ]}
             />
             <PricingCard
+              headingLevel="h2"
               name="Advanced"
               price="From $1,999"
               tagline="For sites that do more."
@@ -164,12 +167,12 @@ export default function PricingPage() {
               ]}
             />
           </div>
-          <p className="mt-12 text-center text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+          <p className="mt-12 text-center text-base text-muted-foreground leading-relaxed max-w-xl mx-auto">
             Half to start, half when you approve the site. Pay by card, Zelle,
             or check. If I made a mistake, I fix it free. Your deposit is
             refundable until I start building.
           </p>
-          <p className="mt-4 text-center text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+          <p className="mt-4 text-center text-base text-muted-foreground leading-relaxed max-w-xl mx-auto">
             Need a full online store? I build those on Shopify, too. Tell me
             what you sell and I&apos;ll give you a price.
           </p>
@@ -215,7 +218,7 @@ export default function PricingPage() {
               photo, new hours, new prices, or a text edit. For anything
               bigger, I&apos;ll give you a price first.
             </p>
-            <p className="mt-6 text-xs text-muted-foreground leading-relaxed text-center">
+            <p className="mt-6 text-xs text-muted-foreground leading-relaxed text-center max-w-[60ch] mx-auto">
               Prefer to take care of it yourself? You own the site, and
               I&apos;ll hand over the files. Repairs don&apos;t cover changes
               made by someone else or problems with outside tools. Cancel
@@ -267,7 +270,6 @@ export default function PricingPage() {
       <section className="py-20 sm:py-24 bg-muted">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="FAQ"
             title="Frequently asked questions"
             description="Everything you need to know before booking."
           />
@@ -280,7 +282,7 @@ export default function PricingPage() {
                 <h3 className="text-base font-semibold text-foreground">
                   {faq.question}
                 </h3>
-                <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+                <p className="mt-3 text-base text-muted-foreground leading-relaxed max-w-[62ch]">
                   {faq.answer}
                 </p>
               </div>

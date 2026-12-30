@@ -9,13 +9,13 @@ export default function Footer() {
             <Link href="/" className="text-xl font-bold tracking-tight">
               <span className="text-primary-light">4Hour</span>Website
             </Link>
-            <p className="mt-3 text-white/60 text-sm max-w-md leading-relaxed">
+            <p className="mt-3 text-white/70 text-sm max-w-md leading-relaxed">
               Websites that bring in business. Live in as little as 4 hours,
               starting at $499.
             </p>
           </div>
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-white/40 mb-4">
+            <h4 className="text-sm font-semibold uppercase tracking-wider text-white/60 mb-4">
               Pages
             </h4>
             <ul className="space-y-2.5">
@@ -29,7 +29,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-white/60 hover:text-white transition-colors"
+                    className="text-sm text-white/70 hover:text-white transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -38,7 +38,7 @@ export default function Footer() {
             </ul>
           </div>
         </div>
-        <div className="mt-12 pt-8 border-t border-white/10 text-center text-sm text-white/40">
+        <div className="mt-12 pt-8 border-t border-white/10 text-center text-sm text-white/60">
           &copy; {new Date().getFullYear()} 4HourWebsite.ai. All rights reserved.
         </div>
       </div>

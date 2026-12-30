@@ -135,12 +135,12 @@ export default function Home() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 gradient-bg-subtle" />
+        <div className="absolute inset-0 bg-tint" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-24 sm:pt-28 sm:pb-32">
           <div className="max-w-4xl mx-auto text-center animate-fade-in-up">
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1]">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1]">
               A website that brings in business.{" "}
-              <span className="gradient-text">
+              <span className="text-primary">
                 Live in as little as 4 hours.
               </span>
             </h1>
@@ -183,7 +183,7 @@ export default function Home() {
                 key={item.title}
                 className="relative bg-white rounded-xl border border-border p-6 pl-8"
               >
-                <div className="absolute left-0 top-6 w-1 h-8 gradient-bg rounded-full" />
+                <div className="absolute left-0 top-6 w-1 h-8 bg-primary rounded-full" />
                 <h3 className="text-lg font-semibold text-foreground mb-2">
                   {item.title}
                 </h3>
@@ -241,10 +241,10 @@ export default function Home() {
                 key={item.title}
                 className={`bg-white rounded-xl p-6 border border-border card-hover animate-fade-in-up animate-delay-${(i + 1) * 100}`}
               >
-                <div className="w-10 h-10 rounded-lg gradient-bg flex items-center justify-center text-white mb-4">
-                  {item.icon}
-                </div>
-                <h3 className="text-base font-semibold text-foreground mb-2">
+                <h3 className="flex items-center gap-2.5 text-lg font-semibold text-foreground mb-2">
+                  <span className="text-primary shrink-0" aria-hidden="true">
+                    {item.icon}
+                  </span>
                   {item.title}
                 </h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
@@ -269,16 +269,16 @@ export default function Home() {
                 key={project.title}
                 className="group bg-white rounded-2xl border border-border overflow-hidden card-hover"
               >
-                <div className="aspect-video bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center overflow-hidden">
+                <div className="aspect-video bg-muted flex items-center justify-center overflow-hidden">
                   <img src={project.screenshot} alt={project.title} className="w-full h-full object-cover object-top" />
                 </div>
                 <div className="p-6">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-2">
-                    {project.category}
-                  </p>
-                  <h3 className="text-lg font-bold text-foreground mb-2">
+                  <h3 className="text-lg font-bold text-foreground mb-1">
                     {project.title}
                   </h3>
+                  <p className="text-sm font-medium text-primary mb-3">
+                    {project.category}
+                  </p>
                   <p className="text-sm text-muted-foreground leading-relaxed">
                     {project.description}
                   </p>
@@ -355,7 +355,7 @@ export default function Home() {
                     Traditional Web Dev
                   </th>
                   <th className="py-4 px-6 text-sm font-semibold">
-                    <span className="gradient-text font-bold">4 Hour Website</span>
+                    <span className="text-primary font-bold">4 Hour Website</span>
                   </th>
                   <th className="py-4 pl-6 text-sm font-semibold text-muted-foreground">
                     Wix / Squarespace
@@ -420,7 +420,7 @@ export default function Home() {
             {steps.map((item, i) => (
               <div key={item.step} className="flex flex-col md:flex-row items-center">
                 <div className="text-center max-w-xs">
-                  <div className="relative inline-flex items-center justify-center w-20 h-20 rounded-full gradient-bg text-white mb-5 shadow-lg shadow-primary/25">
+                  <div className="relative inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary text-white mb-5 shadow-lg shadow-primary/25">
                     <span className="text-2xl font-bold">{item.step}</span>
                     <span className="absolute -bottom-1 -right-1 text-2xl">{item.emoji}</span>
                   </div>
@@ -549,7 +549,7 @@ export default function Home() {
                 key={item.title}
                 className="relative bg-white rounded-xl border border-border p-6 pl-8"
               >
-                <div className="absolute left-0 top-6 w-1 h-8 gradient-bg rounded-full" />
+                <div className="absolute left-0 top-6 w-1 h-8 bg-primary rounded-full" />
                 <h3 className="text-lg font-semibold text-foreground mb-2">
                   {item.title}
                 </h3>

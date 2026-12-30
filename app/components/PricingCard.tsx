@@ -7,6 +7,7 @@ interface PricingCardProps {
   features: string[];
   delivery: string;
   tagline?: string;
+  headingLevel?: "h2" | "h3";
   popular?: boolean;
   href?: string;
 }
@@ -18,6 +19,7 @@ export default function PricingCard({
   features,
   delivery,
   tagline,
+  headingLevel: Heading = "h3",
   popular = false,
   href = "/book",
 }: PricingCardProps) {
@@ -31,23 +33,23 @@ export default function PricingCard({
     >
       {popular && (
         <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-          <span className="gradient-bg text-white text-xs font-bold uppercase tracking-wider px-4 py-1 rounded-full">
+          <span className="bg-primary text-white text-xs font-bold uppercase tracking-wider px-4 py-1 rounded-full">
             Most Popular
           </span>
         </div>
       )}
       <div className="mb-6">
-        <h3
+        <Heading
           className={`text-lg font-semibold ${
             popular ? "text-white" : "text-foreground"
           }`}
         >
           {name}
-        </h3>
+        </Heading>
         {tagline && (
           <p
             className={`mt-1 text-sm ${
-              popular ? "text-white/60" : "text-muted-foreground"
+              popular ? "text-white/70" : "text-muted-foreground"
             }`}
           >
             {tagline}
@@ -64,7 +66,7 @@ export default function PricingCard({
           {priceNote && (
             <span
               className={`text-sm ${
-                popular ? "text-white/60" : "text-muted-foreground"
+                popular ? "text-white/70" : "text-muted-foreground"
               }`}
             >
               {priceNote}
@@ -97,7 +99,7 @@ export default function PricingCard({
                 d="M5 13l4 4L19 7"
               />
             </svg>
-            <span className={popular ? "text-white/80" : "text-muted-foreground"}>
+            <span className={popular ? "text-white/90" : "text-muted-foreground"}>
               {feature}
             </span>
           </li>

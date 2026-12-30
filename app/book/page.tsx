@@ -53,12 +53,12 @@ export default function BookPage() {
   return (
     <>
       {/* Hero */}
-      <section className="py-20 sm:py-24 gradient-bg-subtle">
+      <section className="py-20 sm:py-24 bg-tint">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center animate-fade-in-up">
             <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">
               Let&apos;s talk about{" "}
-              <span className="gradient-text">your business</span>
+              <span className="text-primary">your business</span>
             </h1>
             <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
               Book a free 30-minute call, or fill out the form and I&apos;ll

@@ -45,16 +45,13 @@ export default function AboutPage() {
   return (
     <>
       {/* Hero */}
-      <section className="py-20 sm:py-24 gradient-bg-subtle">
+      <section className="py-20 sm:py-24 bg-tint">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="animate-fade-in-up">
-              <p className="text-sm font-semibold uppercase tracking-widest text-primary mb-4">
-                About
-              </p>
               <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.1]">
                 Your website should{" "}
-                <span className="gradient-text">bring in business.</span>
+                <span className="text-primary">bring in business.</span>
               </h1>
               <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
                 Most websites look fine and do nothing. I&apos;ve spent 10 years
@@ -100,7 +97,7 @@ export default function AboutPage() {
                 key={item.title}
                 className="relative bg-white rounded-xl border border-border p-6 pl-8"
               >
-                <div className="absolute left-0 top-6 w-1 h-8 gradient-bg rounded-full" />
+                <div className="absolute left-0 top-6 w-1 h-8 bg-primary rounded-full" />
                 <h3 className="text-lg lg:text-base font-semibold text-foreground mb-2">
                   {item.title}
                 </h3>
@@ -139,12 +136,12 @@ export default function AboutPage() {
                   />
                 </div>
                 <div className="p-6">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-2">
-                    {project.category}
-                  </p>
-                  <h3 className="text-lg font-semibold text-foreground mb-2">
+                  <h3 className="text-lg font-semibold text-foreground mb-1">
                     {project.title}
                   </h3>
+                  <p className="text-sm font-medium text-primary mb-3">
+                    {project.category}
+                  </p>
                   <p className="text-sm text-muted-foreground leading-relaxed">
                     {project.description}
                   </p>

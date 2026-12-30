@@ -92,11 +92,11 @@ export default function PortfolioPage() {
   return (
     <>
       {/* Hero */}
-      <section className="py-20 sm:py-24 gradient-bg-subtle">
+      <section className="py-20 sm:py-24 bg-tint">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center animate-fade-in-up">
             <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">
-              Recent <span className="gradient-text">work</span>
+              Recent <span className="text-primary">work</span>
             </h1>
             <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
               Live sites I&apos;ve built, plus sample designs that show
@@ -131,12 +131,12 @@ export default function PortfolioPage() {
 
               {/* Details */}
               <div className={`${index % 2 === 1 ? "lg:order-1" : ""}`}>
-                <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-2">
-                  {study.category}
-                </p>
-                <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-4">
+                <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-1">
                   {study.title}
                 </h2>
+                <p className="text-sm font-medium text-primary mb-3">
+                  {study.category}
+                </p>
 
                 <div className="space-y-4 mb-6">
                   {study.sections.map((section) => (
@@ -173,11 +173,11 @@ export default function PortfolioPage() {
       {/* CTA */}
       <section className="pb-20 sm:pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="gradient-bg rounded-3xl px-8 py-16 sm:px-16 sm:py-20 text-center text-white">
+          <div className="bg-primary rounded-3xl px-8 py-16 sm:px-16 sm:py-20 text-center text-white">
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
               Want yours here?
             </h2>
-            <p className="mt-4 text-lg text-white/80 max-w-xl mx-auto">
+            <p className="mt-4 text-lg text-white/90 max-w-xl mx-auto">
               Tell me about your business and I&apos;ll tell you what I&apos;d build.
             </p>
             <div className="mt-8">
