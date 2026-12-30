@@ -92,12 +92,14 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="flex justify-center">
-              <div className="w-72 h-80 rounded-2xl overflow-hidden border border-border">
+              <div className="w-[220px] sm:w-[300px] aspect-square rounded-2xl overflow-hidden border border-border">
                 <Image
-                  src="/mathias-headshot.png"
+                  src="/mathias-dorr.png"
                   alt="Mathias Dorr"
-                  width={288}
-                  height={320}
+                  width={1254}
+                  height={1254}
+                  sizes="(min-width: 640px) 300px, 220px"
+                  preload
                   className="w-full h-full object-cover"
                 />
               </div>
