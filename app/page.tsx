@@ -91,6 +91,34 @@ const differentiators = [
   },
 ];
 
+const leadTools = [
+  {
+    title: "Quizzes",
+    description:
+      "Ask a few questions and point people to the right service.",
+  },
+  {
+    title: "Scorecards",
+    description: "Show people how they're doing and what to fix first.",
+  },
+  {
+    title: "Calculators",
+    description: "Give people a price or a number on the spot.",
+  },
+];
+
+const leadToolExamples = [
+  { label: "GLP-1 quiz", url: "https://www.glp1stability.com/quiz" },
+  {
+    label: "Protein Calculator",
+    url: "https://www.fiorellard.com/tools/protein-calculator",
+  },
+  {
+    label: "Menopause Nutrition Score",
+    url: "https://www.fiorellard.com/tools/menopause-score",
+  },
+];
+
 const steps = [
   {
     step: "01",
@@ -300,6 +328,48 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Quizzes, scorecards, calculators */}
+      <section className="py-20 sm:py-24 bg-tint">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            title="Turn visitors into leads with a quiz"
+            description="People love finding out their score or their price. I build simple tools that give them an answer and give you their contact info."
+          />
+          <div className="mt-16 grid grid-cols-1 lg:grid-cols-3 gap-8 md:max-lg:max-w-xl mx-auto">
+            {leadTools.map((item) => (
+              <div
+                key={item.title}
+                className="relative bg-white rounded-xl border border-border p-6 pl-8"
+              >
+                <div className="absolute left-0 top-6 w-1 h-8 bg-primary rounded-full" />
+                <h3 className="text-lg font-semibold text-foreground mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-10 flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm">
+            <span className="text-muted-foreground">
+              Try ones I&apos;ve built:
+            </span>
+            {leadToolExamples.map((item) => (
+              <a
+                key={item.url}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-1 font-semibold text-primary underline underline-offset-4 hover:text-primary-dark transition-colors"
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* About Me */}
       <section className="py-20 sm:py-24 bg-muted">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -499,7 +569,7 @@ export default function Home() {
                 "Payments or a small online store",
                 "Booking and scheduling",
                 "Customer logins",
-                "Quizzes and automatic emails",
+                "Quizzes, scorecards, calculators, and automatic emails",
               ]}
             />
           </div>

@@ -65,6 +65,11 @@ const faqs = [
       "Most likely. I work with Stripe, PayPal, Mailchimp, MailerLite, Calendly, Google Analytics, and more. Tell me what you use and I'll let you know before we start.",
   },
   {
+    question: "Can you add a quiz or calculator to my current website?",
+    answer:
+      "Usually, yes. Tell me what you want it to do and send me a link to your site. I'll give you a price first.",
+  },
+  {
     question: "Do you use AI?",
     answer:
       "Yes. AI tools help me build faster, which keeps your price down. I plan every site, check the work, and stay your one point of contact.",
@@ -162,7 +167,7 @@ export default function PricingPage() {
                 "Payments or a small online store",
                 "Booking and scheduling",
                 "Customer logins",
-                "Quizzes and automatic emails",
+                "Quizzes, scorecards, calculators, and automatic emails",
                 "Connections to the other tools you use",
               ]}
             />
