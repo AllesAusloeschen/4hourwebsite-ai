@@ -73,15 +73,15 @@ export default function AboutPage() {
                 About
               </p>
               <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.1]">
-                I&apos;m not a programmer.{" "}
-                <span className="gradient-text">That&apos;s the point.</span>
+                Your website should{" "}
+                <span className="gradient-text">bring in business.</span>
               </h1>
               <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-                You don&apos;t need a programmer. You need a website that brings
-                in business. I&apos;ve spent 10 years in customer experience,
-                learning why people buy, why they leave, and what brings them
-                back. I use that to build your site, usually in a day, for a lot
-                less than an agency charges.
+                Most websites look fine and do nothing. I&apos;ve spent 10 years
+                in customer experience, learning why people buy, why they leave,
+                and what brings them back. I use that to build you a site that
+                gets calls, leads, and sales, usually in a day, for a lot less
+                than an agency charges.
               </p>
               <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
                 You&apos;ll work directly with me from the first call to launch.
