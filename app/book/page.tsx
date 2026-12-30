@@ -3,6 +3,9 @@
 import { useState, type FormEvent } from "react";
 import { contactEmail } from "../lib/contact";
 
+// The "4HourWebsite" form in Formspree
+const formspreeUrl = "https://formspree.io/f/maejvrzq";
+
 const businessTypes = [
   "Local service",
   "Health or wellness",
@@ -23,20 +26,20 @@ export default function BookPage() {
 
     const form = e.currentTarget;
     const data = new FormData(form);
+    const business = String(data.get("Business name") ?? "").trim();
+    const name = String(data.get("Name") ?? "").trim();
+    data.set("_subject", `New website lead: ${business || name}`);
 
     try {
-      const response = await fetch(
-        `https://formsubmit.co/ajax/${contactEmail}`,
-        {
-          method: "POST",
-          body: data,
-          headers: { Accept: "application/json" },
-        }
-      );
-      // FormSubmit can answer 200 with success "false", so check both
+      const response = await fetch(formspreeUrl, {
+        method: "POST",
+        body: data,
+        headers: { Accept: "application/json" },
+      });
       const result = await response.json();
 
-      if (response.ok && String(result.success) === "true") {
+      // Only thank them once Formspree says it accepted the message
+      if (response.ok && result.ok === true) {
         setStatus("success");
         form.reset();
       } else {
@@ -100,16 +103,10 @@ export default function BookPage() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
-                  <input
-                    type="hidden"
-                    name="_subject"
-                    value="New inquiry from 4hourwebsite.ai"
-                  />
-                  <input type="hidden" name="_template" value="table" />
                   {/* Spam trap: people never see this field */}
                   <input
                     type="text"
-                    name="_honey"
+                    name="_gotcha"
                     tabIndex={-1}
                     autoComplete="off"
                     aria-hidden="true"
@@ -273,7 +270,7 @@ export default function BookPage() {
                   {status === "error" && (
                     <div className="rounded-xl bg-red-50 border border-red-200 p-4">
                       <p className="text-sm text-red-700">
-                        Something went wrong. Please try again or email me at{" "}
+                        Something went wrong. Please email{" "}
                         <a
                           href={`mailto:${contactEmail}`}
                           className="font-semibold underline"

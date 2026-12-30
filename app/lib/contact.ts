@@ -1,2 +1,2 @@
-// Shown to visitors, and where booking form answers are emailed
+// Shown to visitors. Booking form answers go through Formspree (see app/book/page.tsx)
 export const contactEmail = "mathias@4hourwebsite.ai";

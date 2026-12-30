@@ -17,13 +17,18 @@ export const metadata: Metadata = {
 
 const services = [
   {
-    name: "FormSubmit",
-    text: "Receives what you enter in the form and emails it to me.",
-    href: "https://formsubmit.co/privacy.pdf",
+    name: "Formspree",
+    text: "Receives and stores what you enter in the form, and emails it to me.",
+    href: "https://formspree.io/legal/privacy-policy/",
+  },
+  {
+    name: "Gmail",
+    text: "Holds the messages that come from the form.",
+    href: "https://policies.google.com/privacy",
   },
   {
     name: "Zoho Mail",
-    text: "Holds my email, including messages from the form.",
+    text: "Holds email sent to my 4hourwebsite.ai address.",
     href: "https://www.zoho.com/privacy.html",
   },
   {
