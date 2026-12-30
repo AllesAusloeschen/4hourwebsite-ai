@@ -169,7 +169,7 @@ export default function Home() {
                     fiorellard.com
                   </h3>
                   <p className="mt-2 text-sm sm:text-base text-muted-foreground leading-relaxed">
-                    Registered Dietitian authority site. Media features, doctor referral funnel, integrated interactive tools, GA4 + GTM wired in from launch, and a quiz funnel that segments subscribers into 4 personalized email sequences.
+                    A complete site with a clear page for each group: services for clients, a referral page for doctors, and a media page for producers.
                   </p>
                 </div>
                 <Link
@@ -317,10 +317,10 @@ export default function Home() {
             {[
               {
                 title: "fiorellard.com",
-                category: "Authority Site / Dietitian",
+                category: "Nutrition Practice",
                 screenshot: "/portfolio-fiorellard.png",
                 description:
-                  "Registered Dietitian authority site with media features, doctor referral page, and integrated interactive tools.",
+                  "A complete site with a clear page for each group: services for clients, a referral page for doctors, and a media page for producers.",
               },
             ].map((project) => (
               <div

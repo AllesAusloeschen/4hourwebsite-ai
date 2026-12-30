@@ -35,11 +35,11 @@ const benefits = [
 const projects = [
   {
     title: "fiorellard.com",
-    category: "Authority Site / Healthcare Professional",
+    category: "Nutrition Practice",
     url: "https://fiorellard.com",
     screenshot: "/portfolio-fiorellard.png",
     description:
-      "Built a multi-page authority site with strategic page architecture: a media features section for credibility, dedicated service pages for each vertical, a doctor referral page (/refer) designed as a lead capture funnel, and integrated interactive tools. Every page was designed with a specific conversion goal in mind.",
+      "A complete site with a clear page for each group: services for clients, a referral page for doctors, and a media page for producers.",
   },
   {
     title: "Clearview Dermatology",
@@ -48,7 +48,7 @@ const projects = [
     screenshot: "/portfolio-clearview-derm.png",
     isDemo: true,
     description:
-      "Clean, calm authority design built around a sage palette that signals medical trust without feeling sterile. Separate service pages for medical vs cosmetic dermatology, patient testimonial layout, a frictionless contact/booking flow, and local SEO structure ready to target a specific metro market.",
+      "How a small dermatology office can look as polished as a big one, with separate pages for medical and cosmetic care and an easy way to book.",
   },
   {
     title: "Summit Physical Therapy",
@@ -57,7 +57,7 @@ const projects = [
     screenshot: "/portfolio-summit-physio.png",
     isDemo: true,
     description:
-      "Bold navy-and-orange design that stands out from generic healthcare templates. Evidence-based messaging positioned against the chain-clinic norm, dedicated service pages for each treatment area, and a hero-level booking CTA that repeats throughout the site so no page is a dead end.",
+      "How a local clinic can stand out from the chains, with a page for each treatment and a booking button on every page.",
   },
 ];
 

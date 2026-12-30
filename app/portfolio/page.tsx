@@ -15,42 +15,65 @@ export const metadata: Metadata = {
 
 type CaseStudy = {
   title: string;
+  category: string;
   url: string;
   screenshot: string;
-  category?: string;
-  description?: string;
+  note?: string;
   isDemo?: boolean;
-  challenge?: string;
-  solution?: string;
-  highlights?: string[];
+  sections: { heading: string; text?: string; items?: string[] }[];
 };
 
 const caseStudies: CaseStudy[] = [
   {
     title: "fiorellard.com",
-    category: "Authority Site / Healthcare Professional",
+    category: "Nutrition Practice",
     url: "https://fiorellard.com",
     screenshot: "/portfolio-fiorellard.png",
-    description: "Built for my partner's nutrition practice.",
-    challenge:
-      "Fiorella DiCarlo, a Registered Dietitian, needed a professional authority site that would showcase her media features, explain her services, and create a doctor referral funnel  - all while positioning her as a thought leader in GLP-1 nutrition and menopause wellness.",
-    solution:
-      "Built a multi-page authority site with strategic page architecture: a media features section for credibility, dedicated service pages for each vertical, a doctor referral page (/refer) designed as a lead capture funnel, and integrated interactive tools. Every page was designed with a specific conversion goal in mind.",
-    highlights: [
-      "Media features section for social proof",
-      "Doctor referral funnel with lead capture",
-      "Service-specific landing pages",
-      "Integrated interactive tools",
-      "SEO-optimized for healthcare keywords",
-      "Mobile-responsive across all devices",
+    note: "Built for my partner's nutrition practice.",
+    sections: [
+      {
+        heading: "What they needed",
+        text: "Fiorella DiCarlo, RD, CDN, LDN, sees clients, works with doctors, and appears on TV. She needed one site that worked for all three.",
+      },
+      {
+        heading: "What I built",
+        text: "A complete site with a clear page for each group: services for clients, a referral page for doctors, and a media page for producers.",
+      },
+      {
+        heading: "What it does",
+        items: [
+          "Lets new clients see her services and book",
+          "Gives doctors a simple way to refer patients",
+          "Shows producers her TV and press work in one place",
+          "Uses a quiz to send each subscriber emails that fit their needs",
+        ],
+      },
     ],
   },
   {
     title: "glp1stability.com",
+    category: "Online Program",
     url: "https://glp1stability.com",
     screenshot: "/portfolio-glp1stability.png",
-    description:
-      "A site for people on GLP-1 medications, built around a 60-second quiz that gives each visitor a risk profile and a next step. Also built for my partner's practice.",
+    note: "Also built for my partner's practice.",
+    sections: [
+      {
+        heading: "What they needed",
+        text: "A way to help people on GLP-1 medications figure out where to start.",
+      },
+      {
+        heading: "What I built",
+        text: "A site built around a 60-second quiz.",
+      },
+      {
+        heading: "What it does",
+        items: [
+          "Gives each visitor a risk profile and a next step",
+          "Collects emails from people who want help",
+          "Follows up with emails based on their answers",
+        ],
+      },
+    ],
   },
   {
     title: "Clearview Dermatology",
@@ -58,17 +81,11 @@ const caseStudies: CaseStudy[] = [
     url: "https://spec-derm.vercel.app",
     screenshot: "/portfolio-clearview-derm.png",
     isDemo: true,
-    challenge:
-      "A sample build showing what an independent dermatology practice can get. Demonstrates how to differentiate from hospital-system clinics for local search, convert visitors into bookings, and clearly separate medical and cosmetic service lines without feeling corporate. Not a real client  - built as a preview for practices considering a custom site.",
-    solution:
-      "Clean, calm authority design built around a sage palette that signals medical trust without feeling sterile. Separate service pages for medical vs cosmetic dermatology, patient testimonial layout, a frictionless contact/booking flow, and local SEO structure ready to target a specific metro market.",
-    highlights: [
-      "Service architecture split by care type",
-      "Booking-focused CTA structure",
-      "Patient testimonial layout",
-      "Local SEO-ready structure",
-      "Mobile-first responsive layout",
-      "Fast page loads on Vercel",
+    sections: [
+      {
+        heading: "What this shows",
+        text: "How a small dermatology office can look as polished as a big one, with separate pages for medical and cosmetic care and an easy way to book.",
+      },
     ],
   },
   {
@@ -77,17 +94,11 @@ const caseStudies: CaseStudy[] = [
     url: "https://spec-physio.vercel.app",
     screenshot: "/portfolio-summit-physio.png",
     isDemo: true,
-    challenge:
-      "A sample build showing what an independent physical therapy practice can get. Demonstrates how to compete with larger chain clinics for online visibility, communicate clinical credibility, and make booking the obvious next step on every page. Not a real client  - built as a preview for practices considering a custom site.",
-    solution:
-      "Bold navy-and-orange design that stands out from generic healthcare templates. Evidence-based messaging positioned against the chain-clinic norm, dedicated service pages for each treatment area, and a hero-level booking CTA that repeats throughout the site so no page is a dead end.",
-    highlights: [
-      "Conversion-driven hero and page structure",
-      "Dedicated service pages per treatment area",
-      "Clinical credibility signals throughout",
-      "Local SEO-ready structure",
-      "Booking CTA repeated on every page",
-      "Mobile-responsive across all breakpoints",
+    sections: [
+      {
+        heading: "What this shows",
+        text: "How a local clinic can stand out from the chains, with a page for each treatment and a booking button on every page.",
+      },
     ],
   },
 ];
@@ -140,11 +151,9 @@ export default function PortfolioPage() {
               {/* Details */}
               <div className={`${index % 2 === 1 ? "lg:order-1" : ""}`}>
                 <div className="flex flex-wrap items-center gap-2 mb-2">
-                  {study.category && (
-                    <p className="text-xs font-semibold uppercase tracking-widest text-primary">
-                      {study.category}
-                    </p>
-                  )}
+                  <p className="text-xs font-semibold uppercase tracking-widest text-primary">
+                    {study.category}
+                  </p>
                   {study.isDemo && (
                     <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900 px-2 py-0.5 rounded">
                       Sample design
@@ -155,63 +164,51 @@ export default function PortfolioPage() {
                   {study.title}
                 </h2>
 
-                {study.description && (
+                {study.note && (
                   <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-                    {study.description}
+                    {study.note}
                   </p>
                 )}
 
-                {study.challenge && (
                 <div className="space-y-4 mb-6">
-                  <div>
-                    <h3 className="text-sm font-semibold text-foreground mb-1">
-                      The Challenge
-                    </h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {study.challenge}
-                    </p>
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-semibold text-foreground mb-1">
-                      The Solution
-                    </h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {study.solution}
-                    </p>
-                  </div>
+                  {study.sections.map((section) => (
+                    <div key={section.heading}>
+                      <h3 className="text-sm font-semibold text-foreground mb-1">
+                        {section.heading}
+                      </h3>
+                      {section.text && (
+                        <p className="text-sm text-muted-foreground leading-relaxed">
+                          {section.text}
+                        </p>
+                      )}
+                      {section.items && (
+                        <ul className="mt-2 space-y-2">
+                          {section.items.map((item) => (
+                            <li
+                              key={item}
+                              className="flex items-start gap-2 text-sm text-muted-foreground"
+                            >
+                            <svg
+                              className="w-4 h-4 text-primary shrink-0 mt-0.5"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M5 13l4 4L19 7"
+                              />
+                            </svg>
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  ))}
                 </div>
-                )}
-
-                {study.highlights && (
-                <div className="mb-6">
-                  <h3 className="text-sm font-semibold text-foreground mb-3">
-                    Key Features
-                  </h3>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    {study.highlights.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2 text-sm text-muted-foreground"
-                      >
-                        <svg
-                          className="w-4 h-4 text-primary shrink-0 mt-0.5"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M5 13l4 4L19 7"
-                          />
-                        </svg>
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                )}
 
                 {study.url !== "#" && (
                   <a
