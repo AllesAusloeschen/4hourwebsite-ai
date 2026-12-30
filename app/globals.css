@@ -42,6 +42,12 @@ body {
   main p {
     max-width: 62ch;
   }
+  /* Tailwind's default placeholder is too faint (3.4:1); this is 6:1 on white */
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--muted-foreground);
+    opacity: 1;
+  }
   .text-center > p,
   p.text-center {
     margin-inline: auto;
