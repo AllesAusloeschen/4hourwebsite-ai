@@ -34,7 +34,7 @@ const caseStudies: CaseStudy[] = [
     title: "fiorellard.com",
     category: "Nutrition Practice",
     url: "https://fiorellard.com",
-    screenshot: "/portfolio-fiorellard-home.png",
+    screenshot: "/portfolio-fiorellard-v3.png",
     sections: [
       {
         heading: "What they needed",
@@ -50,7 +50,7 @@ const caseStudies: CaseStudy[] = [
     title: "glp1stability.com",
     category: "Online Program",
     url: "https://glp1stability.com",
-    screenshot: "/portfolio-glp1stability.png",
+    screenshot: "/portfolio-glp1stability-v2.png",
     sections: [
       {
         heading: "What they needed",
