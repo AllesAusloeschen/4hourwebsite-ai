@@ -1,16 +1,25 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import FinalCta from "../components/FinalCta";
 import { recentProjects } from "../lib/projects";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Meet Mathias Dorr  - CX operations professional, not a coder. 10+ years in WordPress, now building modern sites. The honest story behind 4HourWebsite.ai.",
+    "Mathias Dorr builds websites that bring in calls, leads, and sales. You work directly with him from the first call to launch.",
   openGraph: {
+    type: "website",
+    url: "/about",
+    siteName: "4HourWebsite.ai",
     title: "About | 4HourWebsite.ai",
     description:
-      "Meet Mathias Dorr. CX operations professional turned web developer.",
+      "Mathias Dorr builds websites that bring in calls, leads, and sales. You work directly with him from the first call to launch.",
+  },
+  twitter: {
+    card: "summary",
+    title: "About | 4HourWebsite.ai",
+    description:
+      "Mathias Dorr builds websites that bring in calls, leads, and sales. You work directly with him from the first call to launch.",
   },
 };
 
@@ -146,49 +155,24 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Why This Exists */}
+      {/* Why I Do This */}
       <section className="py-20 sm:py-24 bg-muted">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mb-6 text-center">
-            Why this service exists
+            Why I do this
           </h2>
           <div className="bg-white rounded-xl border border-border p-8 text-center">
             <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-              Professionals and small business owners deserve modern,
-              effective websites without the $5,000+ price tag or 8-week
-              timeline. AI-assisted development makes it possible to deliver
-              custom sites fast. My CX and marketing background makes sure
-              they actually work. That&apos;s the combination. And it
-              doesn&apos;t stop at websites  - I build full web applications
-              too: tools with user accounts, databases, dashboards, and
-              real business logic under the hood.
+              Small businesses shouldn&apos;t have to pay $5,000 and wait two
+              months for a good website. I also genuinely love it. Starting
+              with a blank screen and seeing a site go live the same day never
+              gets old.
             </p>
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-20 sm:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="gradient-bg rounded-3xl px-8 py-16 sm:px-16 sm:py-20 text-center text-white">
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
-              Let&apos;s build something together
-            </h2>
-            <p className="mt-4 text-lg text-white/80 max-w-xl mx-auto">
-              Book a quick call and tell me about your business.
-              I&apos;ll tell you exactly what I&apos;d build and why.
-            </p>
-            <div className="mt-8">
-              <Link
-                href="/book"
-                className="inline-block bg-white text-foreground px-8 py-3.5 rounded-full font-semibold hover:bg-white/90 transition-colors shadow-lg"
-              >
-                Book a Free Call
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <FinalCta />
     </>
   );
 }

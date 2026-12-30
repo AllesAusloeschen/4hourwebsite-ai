@@ -6,11 +6,20 @@ import PricingCard from "../components/PricingCard";
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "Simple, transparent pricing for custom-built websites. Starting at $499, one-time build cost. Starter, Premium, and Advanced tiers available.",
+    "Custom websites from $499. One price for the build, optional Hosting and Care at $199 a year, and you own everything.",
   openGraph: {
+    type: "website",
+    url: "/pricing",
+    siteName: "4HourWebsite.ai",
     title: "Pricing | 4HourWebsite.ai",
     description:
-      "Custom websites starting at $499. One-time build. Delivered in 4 hours.",
+      "Custom websites from $499. One price for the build, optional Hosting and Care at $199 a year, and you own everything.",
+  },
+  twitter: {
+    card: "summary",
+    title: "Pricing | 4HourWebsite.ai",
+    description:
+      "Custom websites from $499. One price for the build, optional Hosting and Care at $199 a year, and you own everything.",
   },
 };
 
@@ -28,7 +37,7 @@ const faqs = [
   {
     question: "Are there any ongoing costs?",
     answer:
-      "Your domain name is usually $10 to $15 a year. If you want me to look after your site, Hosting and Care is $199 a year after the first 30 days. If you'd rather host it yourself, you'd pay your hosting company directly. If you use outside tools like Mailchimp, you pay them directly too.",
+      "Your domain name is usually $10 to $15 a year. If you want me to look after your site, Hosting and Care is $199 a year after the first 30 days. If you'd rather host it yourself, you'd pay your hosting company directly. If you use outside tools like Shopify or Mailchimp, you pay them directly too.",
   },
   {
     question: "What if I need changes later?",
@@ -44,6 +53,11 @@ const faqs = [
     question: "Do I own my website?",
     answer:
       "Yes, all of it. You can move it or hand it to another developer anytime.",
+  },
+  {
+    question: "Do you build online stores?",
+    answer:
+      "Yes. If you sell a few products or services, that's part of Advanced. If you need inventory, shipping, and a larger catalog, I'll recommend Shopify and give you a separate quote.",
   },
   {
     question: "Can you connect the tools I already use?",
@@ -76,11 +90,11 @@ const notIncluded = [
   },
   {
     label: "Your domain name",
-    text: "Usually $10 to $15 a year, paid by you.",
+    text: "Usually $10 to $15 a year.",
   },
   {
     label: "Other tools",
-    text: "You pay providers like Stripe or Mailchimp directly.",
+    text: "You pay providers like Stripe, Shopify, or Mailchimp directly.",
   },
   { label: "Ads, blog posts, and ongoing SEO" },
 ];
@@ -142,7 +156,7 @@ export default function PricingPage() {
               delivery="I'll give you the price and timeline before we start"
               features={[
                 "Everything in Premium",
-                "Online store or payments",
+                "Payments or a small online store",
                 "Booking and scheduling",
                 "Customer logins",
                 "Quizzes and automatic emails",
@@ -154,6 +168,10 @@ export default function PricingPage() {
             Half to start, half when you approve the site. Pay by card, Zelle,
             or check. If I made a mistake, I fix it free. Your deposit is
             refundable until I start building.
+          </p>
+          <p className="mt-4 text-center text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+            Need a full online store? I build those on Shopify, too. Tell me
+            what you sell and I&apos;ll give you a price.
           </p>
         </div>
       </section>
@@ -212,8 +230,8 @@ export default function PricingPage() {
             </h2>
             <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
               Scheduling, invoices, reminders, and follow-up, set up for you
-              using tools made for your type of business. You pay for the tools
-              directly. I&apos;ll quote the setup after we talk.
+              using tools made for your type of business. I&apos;ll quote the
+              setup after we talk.
             </p>
           </div>
 

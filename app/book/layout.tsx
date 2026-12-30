@@ -1,13 +1,22 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Book Your Build",
+  title: "Book a Free Call",
   description:
-    "Book your custom website build with 4HourWebsite.ai. Schedule an intake call or fill out our project form. Your site could be live today.",
+    "Book a free 30-minute call about your website.",
   openGraph: {
-    title: "Book Your Build | 4HourWebsite.ai",
+    type: "website",
+    url: "/book",
+    siteName: "4HourWebsite.ai",
+    title: "Book a Free Call | 4HourWebsite.ai",
     description:
-      "Schedule an intake call or submit a project form. Your custom website could be live today.",
+      "Book a free 30-minute call about your website.",
+  },
+  twitter: {
+    card: "summary",
+    title: "Book a Free Call | 4HourWebsite.ai",
+    description:
+      "Book a free 30-minute call about your website.",
   },
 };
 

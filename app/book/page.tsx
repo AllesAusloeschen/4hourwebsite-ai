@@ -1,18 +1,21 @@
 "use client";
 
-import type { Metadata } from "next";
 import { useState, type FormEvent } from "react";
+import { contactEmail } from "../lib/contact";
 
-// Note: metadata export requires a separate file for client components
-// We handle this with a metadata export in a separate layout or by
-// using generateMetadata in a server wrapper. For simplicity, we'll
-// move metadata to a separate file.
+const businessTypes = [
+  "Local service",
+  "Health or wellness",
+  "Consultant or professional",
+  "Online store",
+  "New business",
+  "Other",
+];
 
-const tiers = ["Starter ($499)", "Premium ($999)", "Advanced (from $1,999)"];
+const packages = ["Starter $499", "Premium $999", "Advanced from $1,999"];
 
 export default function BookPage() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
-  const formspreeId = process.env.NEXT_PUBLIC_FORMSPREE_ID;
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -22,23 +25,18 @@ export default function BookPage() {
     const data = new FormData(form);
 
     try {
-      const endpoint = formspreeId
-        ? `https://formspree.io/f/${formspreeId}`
-        : "#";
+      const response = await fetch(
+        `https://formsubmit.co/ajax/${contactEmail}`,
+        {
+          method: "POST",
+          body: data,
+          headers: { Accept: "application/json" },
+        }
+      );
+      // FormSubmit can answer 200 with success "false", so check both
+      const result = await response.json();
 
-      if (!formspreeId) {
-        // No form endpoint configured: show an error instead of a false success
-        setStatus("error");
-        return;
-      }
-
-      const response = await fetch(endpoint, {
-        method: "POST",
-        body: data,
-        headers: { Accept: "application/json" },
-      });
-
-      if (response.ok) {
+      if (response.ok && String(result.success) === "true") {
         setStatus("success");
         form.reset();
       } else {
@@ -56,14 +54,12 @@ export default function BookPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center animate-fade-in-up">
             <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">
-              Book your <span className="gradient-text">build</span>
+              Let&apos;s talk about{" "}
+              <span className="gradient-text">your business</span>
             </h1>
             <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-              Start with a quick intake call or fill out the form below.
-              I&apos;ll get back to you within 24 hours with a plan.
-            </p>
-            <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-              Your site is yours. Host it with me or anywhere you like.
+              Book a free 30-minute call, or fill out the form and I&apos;ll
+              get back to you within 24 hours.
             </p>
           </div>
         </div>
@@ -72,35 +68,23 @@ export default function BookPage() {
       <section className="py-20 sm:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-            {/* Calendly placeholder */}
+            {/* Calendly */}
             <div>
-              <h2 className="text-2xl font-bold text-foreground mb-4">
-                Schedule a call
-              </h2>
-              <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
-                Book a 30-minute intake call to discuss your project scope,
-                goals, and strategy. This is where I learn about your business
-                so I can build something that actually works.
-              </p>
               <iframe
                 src="https://calendly.com/mathias-4hourwebsite/30min?hide_gdpr_banner=1"
                 width="100%"
                 height="700"
                 frameBorder="0"
-                title="Schedule an intake call"
+                title="Book a free 30-minute call"
                 className="rounded-2xl border border-border"
               />
             </div>
 
-            {/* Intake Form */}
+            {/* Contact form */}
             <div>
               <h2 className="text-2xl font-bold text-foreground mb-4">
-                Or fill out the intake form
+                Prefer to write?
               </h2>
-              <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
-                Prefer to write it out? Tell me about your project and
-                I&apos;ll follow up with a proposal.
-              </p>
 
               {status === "success" ? (
                 <div className="rounded-2xl bg-green-50 border border-green-200 p-8 text-center">
@@ -109,27 +93,39 @@ export default function BookPage() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <h3 className="text-lg font-semibold text-green-900 mb-2">
-                    Form submitted!
-                  </h3>
-                  <p className="text-sm text-green-700">
-                    Thanks for reaching out. I&apos;ll get back to you within
-                    24 hours with a plan for your project.
+                  <p className="text-base font-semibold text-green-900">
+                    Thanks, I got it. I&apos;ll get back to you within 24
+                    hours.
                   </p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
+                  <input
+                    type="hidden"
+                    name="_subject"
+                    value="New inquiry from 4hourwebsite.ai"
+                  />
+                  <input type="hidden" name="_template" value="table" />
+                  {/* Spam trap: people never see this field */}
+                  <input
+                    type="text"
+                    name="_honey"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="hidden"
+                  />
                   <div>
                     <label
                       htmlFor="name"
                       className="block text-sm font-medium text-foreground mb-1.5"
                     >
-                      Your name *
+                      Name *
                     </label>
                     <input
                       type="text"
                       id="name"
-                      name="name"
+                      name="Name"
                       required
                       className="w-full rounded-xl border border-border px-4 py-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors"
                       placeholder="Jane Smith"
@@ -163,7 +159,7 @@ export default function BookPage() {
                     <input
                       type="tel"
                       id="phone"
-                      name="phone"
+                      name="Phone"
                       className="w-full rounded-xl border border-border px-4 py-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors"
                       placeholder="(555) 123-4567"
                     />
@@ -179,7 +175,7 @@ export default function BookPage() {
                     <input
                       type="text"
                       id="business"
-                      name="business"
+                      name="Business name"
                       required
                       className="w-full rounded-xl border border-border px-4 py-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors"
                       placeholder="Acme Co."
@@ -188,37 +184,20 @@ export default function BookPage() {
 
                   <div>
                     <label
-                      htmlFor="siteType"
+                      htmlFor="businessType"
                       className="block text-sm font-medium text-foreground mb-1.5"
                     >
-                      What kind of site do you need? *
-                    </label>
-                    <textarea
-                      id="siteType"
-                      name="siteType"
-                      required
-                      rows={3}
-                      className="w-full rounded-xl border border-border px-4 py-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors resize-none"
-                      placeholder="e.g., Portfolio site, ecommerce store, service business website, landing page..."
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="tier"
-                      className="block text-sm font-medium text-foreground mb-1.5"
-                    >
-                      Preferred tier
+                      What kind of business is it?
                     </label>
                     <select
-                      id="tier"
-                      name="tier"
+                      id="businessType"
+                      name="Kind of business"
                       className="w-full rounded-xl border border-border px-4 py-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors"
                     >
-                      <option value="">Not sure yet</option>
-                      {tiers.map((tier) => (
-                        <option key={tier} value={tier}>
-                          {tier}
+                      <option value="">Select one</option>
+                      {businessTypes.map((type) => (
+                        <option key={type} value={type}>
+                          {type}
                         </option>
                       ))}
                     </select>
@@ -226,25 +205,82 @@ export default function BookPage() {
 
                   <div>
                     <label
-                      htmlFor="references"
+                      htmlFor="websiteGoal"
                       className="block text-sm font-medium text-foreground mb-1.5"
                     >
-                      Reference URLs (sites you like)
+                      What do you need your website to do? *
                     </label>
                     <textarea
-                      id="references"
-                      name="references"
+                      id="websiteGoal"
+                      name="What the website should do"
+                      required
+                      rows={3}
+                      className="w-full rounded-xl border border-border px-4 py-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors resize-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="package"
+                      className="block text-sm font-medium text-foreground mb-1.5"
+                    >
+                      Which package are you thinking about?
+                    </label>
+                    <select
+                      id="package"
+                      name="Package"
+                      className="w-full rounded-xl border border-border px-4 py-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors"
+                    >
+                      <option value="Not sure yet">Not sure yet</option>
+                      {packages.map((item) => (
+                        <option key={item} value={item}>
+                          {item}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="likedSites"
+                      className="block text-sm font-medium text-foreground mb-1.5"
+                    >
+                      Any websites you like? (optional)
+                    </label>
+                    <textarea
+                      id="likedSites"
+                      name="Websites they like"
                       rows={2}
                       className="w-full rounded-xl border border-border px-4 py-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors resize-none"
-                      placeholder="Paste any URLs of sites whose style or layout you admire..."
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="timeDrain"
+                      className="block text-sm font-medium text-foreground mb-1.5"
+                    >
+                      What takes up too much of your time? (optional)
+                    </label>
+                    <textarea
+                      id="timeDrain"
+                      name="What takes up too much time"
+                      rows={2}
+                      className="w-full rounded-xl border border-border px-4 py-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors resize-none"
                     />
                   </div>
 
                   {status === "error" && (
                     <div className="rounded-xl bg-red-50 border border-red-200 p-4">
                       <p className="text-sm text-red-700">
-                        Something went wrong. Please try again or email me
-                        directly.
+                        Something went wrong. Please try again or email me at{" "}
+                        <a
+                          href={`mailto:${contactEmail}`}
+                          className="font-semibold underline"
+                        >
+                          {contactEmail}
+                        </a>
+                        .
                       </p>
                     </div>
                   )}
@@ -256,7 +292,7 @@ export default function BookPage() {
                   >
                     {status === "submitting"
                       ? "Sending..."
-                      : "Submit Intake Form"}
+                      : "Send"}
                   </button>
                 </form>
               )}

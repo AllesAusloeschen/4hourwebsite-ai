@@ -19,26 +19,26 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "4HourWebsite.ai | Custom Websites, Live in 4 Hours",
+    default: "Small Business Websites, Live in as Little as 4 Hours | 4HourWebsite",
     template: "%s | 4HourWebsite.ai",
   },
   description:
-    "Custom websites for small businesses. Live in as little as 4 hours, starting at $499.",
+    "Custom websites that help small businesses get more calls, leads, and sales. Starting at $499. You work directly with me and own everything.",
   metadataBase: new URL("https://4hourwebsite.ai"),
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://4hourwebsite.ai",
     siteName: "4HourWebsite.ai",
-    title: "4HourWebsite.ai | Custom Websites, Live in 4 Hours",
+    title: "Small Business Websites, Live in as Little as 4 Hours | 4HourWebsite",
     description:
-      "Custom websites for small businesses. Live in as little as 4 hours, starting at $499.",
+      "Custom websites that help small businesses get more calls, leads, and sales. Starting at $499. You work directly with me and own everything.",
   },
   twitter: {
-    card: "summary_large_image",
-    title: "4HourWebsite.ai | Custom Websites, Live in 4 Hours",
+    card: "summary",
+    title: "Small Business Websites, Live in as Little as 4 Hours | 4HourWebsite",
     description:
-      "Custom websites for small businesses. Live in as little as 4 hours, starting at $499.",
+      "Custom websites that help small businesses get more calls, leads, and sales. Starting at $499. You work directly with me and own everything.",
   },
   robots: {
     index: true,

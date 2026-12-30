@@ -24,6 +24,7 @@ export default function Footer() {
                 { href: "/portfolio", label: "Portfolio" },
                 { href: "/about", label: "About" },
                 { href: "/book", label: "Book a Free Call" },
+                { href: "/privacy", label: "Privacy Policy" },
               ].map((link) => (
                 <li key={link.href}>
                   <Link

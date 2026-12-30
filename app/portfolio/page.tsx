@@ -1,93 +1,92 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import SectionHeading from "../components/SectionHeading";
 
 export const metadata: Metadata = {
   title: "Portfolio",
   description:
-    "See real websites built by 4HourWebsite.ai. Case studies across healthcare, ecommerce, and local service businesses  - custom sites with real conversion strategy.",
+    "Websites built by Mathias Dorr, plus sample designs for local businesses.",
   openGraph: {
+    type: "website",
+    url: "/portfolio",
+    siteName: "4HourWebsite.ai",
     title: "Portfolio | 4HourWebsite.ai",
     description:
-      "Real websites built for real businesses. Custom, conversion-optimized, and live in 4 hours.",
+      "Websites built by Mathias Dorr, plus sample designs for local businesses.",
+  },
+  twitter: {
+    card: "summary",
+    title: "Portfolio | 4HourWebsite.ai",
+    description:
+      "Websites built by Mathias Dorr, plus sample designs for local businesses.",
   },
 };
 
 type CaseStudy = {
   title: string;
+  category: string;
   url: string;
   screenshot: string;
-  category?: string;
-  description?: string;
-  isDemo?: boolean;
-  challenge?: string;
-  solution?: string;
-  highlights?: string[];
+  note?: string;
+  sections: { heading: string; text: string }[];
 };
 
 const caseStudies: CaseStudy[] = [
   {
     title: "fiorellard.com",
-    category: "Authority Site / Healthcare Professional",
+    category: "Nutrition Practice",
     url: "https://fiorellard.com",
     screenshot: "/portfolio-fiorellard.png",
-    description: "Built for my partner's nutrition practice.",
-    challenge:
-      "Fiorella DiCarlo, a Registered Dietitian, needed a professional authority site that would showcase her media features, explain her services, and create a doctor referral funnel  - all while positioning her as a thought leader in GLP-1 nutrition and menopause wellness.",
-    solution:
-      "Built a multi-page authority site with strategic page architecture: a media features section for credibility, dedicated service pages for each vertical, a doctor referral page (/refer) designed as a lead capture funnel, and integrated interactive tools. Every page was designed with a specific conversion goal in mind.",
-    highlights: [
-      "Media features section for social proof",
-      "Doctor referral funnel with lead capture",
-      "Service-specific landing pages",
-      "Integrated interactive tools",
-      "SEO-optimized for healthcare keywords",
-      "Mobile-responsive across all devices",
+    note: "Built for my partner's practice.",
+    sections: [
+      {
+        heading: "What they needed",
+        text: "Fiorella DiCarlo, RD, CDN, LDN, sees clients, works with doctors, and appears on TV. She needed one site that worked for all three.",
+      },
+      {
+        heading: "What I built",
+        text: "A clear page for each group: services for clients, a referral page for doctors, and a media page for producers.",
+      },
     ],
   },
   {
     title: "glp1stability.com",
+    category: "Online Program",
     url: "https://glp1stability.com",
     screenshot: "/portfolio-glp1stability.png",
-    description:
-      "A site for people on GLP-1 medications, built around a 60-second quiz that gives each visitor a risk profile and a next step. Also built for my partner's practice.",
+    note: "Also built for my partner's practice.",
+    sections: [
+      {
+        heading: "What they needed",
+        text: "A way to help people on GLP-1 medications figure out where to start.",
+      },
+      {
+        heading: "What I built",
+        text: "A 60-second quiz that gives each visitor a risk profile and a next step.",
+      },
+    ],
   },
   {
     title: "Clearview Dermatology",
-    category: "Sample Build / Medical Practice",
+    category: "Sample design",
     url: "https://spec-derm.vercel.app",
     screenshot: "/portfolio-clearview-derm.png",
-    isDemo: true,
-    challenge:
-      "A sample build showing what an independent dermatology practice can get. Demonstrates how to differentiate from hospital-system clinics for local search, convert visitors into bookings, and clearly separate medical and cosmetic service lines without feeling corporate. Not a real client  - built as a preview for practices considering a custom site.",
-    solution:
-      "Clean, calm authority design built around a sage palette that signals medical trust without feeling sterile. Separate service pages for medical vs cosmetic dermatology, patient testimonial layout, a frictionless contact/booking flow, and local SEO structure ready to target a specific metro market.",
-    highlights: [
-      "Service architecture split by care type",
-      "Booking-focused CTA structure",
-      "Patient testimonial layout",
-      "Local SEO-ready structure",
-      "Mobile-first responsive layout",
-      "Fast page loads on Vercel",
+    sections: [
+      {
+        heading: "What this shows",
+        text: "How a small office can look as polished as a big one, with separate pages for medical and cosmetic care and an easy way to book.",
+      },
     ],
   },
   {
     title: "Summit Physical Therapy",
-    category: "Sample Build / Local Service Business",
+    category: "Sample design",
     url: "https://spec-physio.vercel.app",
     screenshot: "/portfolio-summit-physio.png",
-    isDemo: true,
-    challenge:
-      "A sample build showing what an independent physical therapy practice can get. Demonstrates how to compete with larger chain clinics for online visibility, communicate clinical credibility, and make booking the obvious next step on every page. Not a real client  - built as a preview for practices considering a custom site.",
-    solution:
-      "Bold navy-and-orange design that stands out from generic healthcare templates. Evidence-based messaging positioned against the chain-clinic norm, dedicated service pages for each treatment area, and a hero-level booking CTA that repeats throughout the site so no page is a dead end.",
-    highlights: [
-      "Conversion-driven hero and page structure",
-      "Dedicated service pages per treatment area",
-      "Clinical credibility signals throughout",
-      "Local SEO-ready structure",
-      "Booking CTA repeated on every page",
-      "Mobile-responsive across all breakpoints",
+    sections: [
+      {
+        heading: "What this shows",
+        text: "How a local clinic can stand out from the chains, with a page for each treatment and a booking button on every page.",
+      },
     ],
   },
 ];
@@ -103,10 +102,6 @@ export default function PortfolioPage() {
               Recent <span className="gradient-text">work</span>
             </h1>
             <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-              Every project starts with strategy. These aren&apos;t just
-              pretty pages  - they&apos;re business tools designed to convert.
-            </p>
-            <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
               Live sites I&apos;ve built, plus sample designs that show
               what&apos;s possible for your industry.
             </p>
@@ -139,79 +134,31 @@ export default function PortfolioPage() {
 
               {/* Details */}
               <div className={`${index % 2 === 1 ? "lg:order-1" : ""}`}>
-                <div className="flex flex-wrap items-center gap-2 mb-2">
-                  {study.category && (
-                    <p className="text-xs font-semibold uppercase tracking-widest text-primary">
-                      {study.category}
-                    </p>
-                  )}
-                  {study.isDemo && (
-                    <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900 px-2 py-0.5 rounded">
-                      Sample design
-                    </span>
-                  )}
-                </div>
+                <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-2">
+                  {study.category}
+                </p>
                 <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-4">
                   {study.title}
                 </h2>
 
-                {study.description && (
+                {study.note && (
                   <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-                    {study.description}
+                    {study.note}
                   </p>
                 )}
 
-                {study.challenge && (
                 <div className="space-y-4 mb-6">
-                  <div>
-                    <h3 className="text-sm font-semibold text-foreground mb-1">
-                      The Challenge
-                    </h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {study.challenge}
-                    </p>
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-semibold text-foreground mb-1">
-                      The Solution
-                    </h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {study.solution}
-                    </p>
-                  </div>
+                  {study.sections.map((section) => (
+                    <div key={section.heading}>
+                      <h3 className="text-sm font-semibold text-foreground mb-1">
+                        {section.heading}
+                      </h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {section.text}
+                      </p>
+                    </div>
+                  ))}
                 </div>
-                )}
-
-                {study.highlights && (
-                <div className="mb-6">
-                  <h3 className="text-sm font-semibold text-foreground mb-3">
-                    Key Features
-                  </h3>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    {study.highlights.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2 text-sm text-muted-foreground"
-                      >
-                        <svg
-                          className="w-4 h-4 text-primary shrink-0 mt-0.5"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M5 13l4 4L19 7"
-                          />
-                        </svg>
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                )}
 
                 {study.url !== "#" && (
                   <a
@@ -237,10 +184,10 @@ export default function PortfolioPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="gradient-bg rounded-3xl px-8 py-16 sm:px-16 sm:py-20 text-center text-white">
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
-              Want to be the next case study?
+              Want yours here?
             </h2>
             <p className="mt-4 text-lg text-white/80 max-w-xl mx-auto">
-              Let&apos;s build something that actually works for your business.
+              Tell me about your business and I&apos;ll tell you what I&apos;d build.
             </p>
             <div className="mt-8">
               <Link

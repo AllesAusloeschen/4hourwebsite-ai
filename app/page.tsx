@@ -5,6 +5,49 @@ import SectionHeading from "./components/SectionHeading";
 import PricingCard from "./components/PricingCard";
 import { recentProjects } from "./lib/projects";
 
+const audiences = [
+  {
+    title: "Local services",
+    description:
+      "Cleaning, landscaping, contractors, repair, and anyone who gives estimates.",
+  },
+  {
+    title: "Health and wellness",
+    description:
+      "Private practices, dietitians, therapists, trainers, and med spas.",
+  },
+  {
+    title: "Consultants and professionals",
+    description: "Coaches, advisors, and experts who sell their time.",
+  },
+  {
+    title: "New businesses",
+    description:
+      "You're just starting and need to look established from day one.",
+  },
+];
+
+const fitLists = [
+  {
+    title: "A good fit if",
+    good: true,
+    items: [
+      "Your site is old, or you don't have one",
+      "You want one person to handle it for you",
+      "You want people to call, book, or fill out a form",
+    ],
+  },
+  {
+    title: "Probably not a fit if",
+    good: false,
+    items: [
+      "You have a big team that needs to approve everything",
+      "You want to build and edit it all yourself",
+      "You need a large online store in 4 hours",
+    ],
+  },
+];
+
 const differentiators = [
   {
     title: "More calls and leads",
@@ -123,6 +166,64 @@ export default function Home() {
             <p className="mt-6 text-sm text-muted-foreground">
               Starting at $499, one time. Hosting and Care is optional.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Who I Build For */}
+      <section className="py-20 sm:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            title="Who I build for"
+            description="Small businesses that need their website to bring in calls, bookings, or leads."
+          />
+          <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            {audiences.map((item) => (
+              <div
+                key={item.title}
+                className="relative bg-white rounded-xl border border-border p-6 pl-8"
+              >
+                <div className="absolute left-0 top-6 w-1 h-8 gradient-bg rounded-full" />
+                <h3 className="text-lg font-semibold text-foreground mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-6 max-w-4xl mx-auto">
+            {fitLists.map((list) => (
+              <div key={list.title} className="px-2 md:px-8">
+                <h3 className="text-base font-semibold text-foreground mb-4">
+                  {list.title}
+                </h3>
+                <ul className="space-y-3">
+                  {list.items.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-sm">
+                      <svg
+                        className={`w-5 h-5 shrink-0 ${
+                          list.good ? "text-primary" : "text-muted-foreground"
+                        }`}
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d={list.good ? "M5 13l4 4L19 7" : "M6 18L18 6M6 6l12 12"}
+                        />
+                      </svg>
+                      <span className="text-muted-foreground">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -396,7 +497,7 @@ export default function Home() {
               delivery="I'll give you the price and timeline before we start"
               features={[
                 "Everything in Premium",
-                "Online store or payments",
+                "Payments or a small online store",
                 "Booking and scheduling",
                 "Customer logins",
                 "Quizzes and automatic emails",
