@@ -63,7 +63,7 @@ export default function BookPage() {
               I&apos;ll get back to you within 24 hours with a plan.
             </p>
             <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-              Your site is yours. Host it with me or anywhere you like. <span className="font-semibold">Hosting, $25/month:</span> hosting plus one small change a month. <span className="font-semibold">Unlimited updates, $99/month:</span> hosting plus unlimited small updates. Cancel anytime.
+              Your site is yours. Host it with me or anywhere you like.
             </p>
           </div>
         </div>

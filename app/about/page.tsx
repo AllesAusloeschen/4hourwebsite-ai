@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { recentProjects } from "../lib/projects";
 
 export const metadata: Metadata = {
   title: "About",
@@ -15,49 +16,19 @@ export const metadata: Metadata = {
 
 const benefits = [
   {
-    title: "Your site has a job.",
+    title: "Your site has a job",
     description:
       "Before I build anything, we decide what it should do: book calls, collect leads, or sell.",
   },
   {
-    title: "It works with the tools you already use.",
+    title: "It works with the tools you already use",
     description:
-      "Your email list, calendar, and payments get connected, so leads don't sit in an inbox.",
+      "Your email list, calendar, and payments get connected, so nothing gets lost.",
   },
   {
-    title: "You get it fast.",
+    title: "You get it fast",
     description:
-      "I've been building websites for more than 10 years, and AI tools now let me do in hours what used to take weeks.",
-  },
-];
-
-// Copied from the case studies in app/portfolio/page.tsx - keep in sync
-const projects = [
-  {
-    title: "fiorellard.com",
-    category: "Authority Site / Healthcare Professional",
-    url: "https://fiorellard.com",
-    screenshot: "/portfolio-fiorellard.png",
-    description:
-      "Built a multi-page authority site with strategic page architecture: a media features section for credibility, dedicated service pages for each vertical, a doctor referral page (/refer) designed as a lead capture funnel, and integrated interactive tools. Every page was designed with a specific conversion goal in mind.",
-  },
-  {
-    title: "Clearview Dermatology",
-    category: "Sample Build / Medical Practice",
-    url: "https://spec-derm.vercel.app",
-    screenshot: "/portfolio-clearview-derm.png",
-    isDemo: true,
-    description:
-      "Clean, calm authority design built around a sage palette that signals medical trust without feeling sterile. Separate service pages for medical vs cosmetic dermatology, patient testimonial layout, a frictionless contact/booking flow, and local SEO structure ready to target a specific metro market.",
-  },
-  {
-    title: "Summit Physical Therapy",
-    category: "Sample Build / Local Service Business",
-    url: "https://spec-physio.vercel.app",
-    screenshot: "/portfolio-summit-physio.png",
-    isDemo: true,
-    description:
-      "Bold navy-and-orange design that stands out from generic healthcare templates. Evidence-based messaging positioned against the chain-clinic norm, dedicated service pages for each treatment area, and a hero-level booking CTA that repeats throughout the site so no page is a dead end.",
+      "I've built websites for more than 10 years. What used to take weeks now takes hours.",
   },
 ];
 
@@ -139,8 +110,8 @@ export default function AboutPage() {
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mb-12 text-center">
             Recent work
           </h2>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 md:max-lg:max-w-xl mx-auto">
-            {projects.map((project) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+            {recentProjects.map((project) => (
               <a
                 key={project.title}
                 href={project.url}
@@ -154,7 +125,7 @@ export default function AboutPage() {
                     alt={`${project.title} screenshot`}
                     width={1440}
                     height={900}
-                    sizes="(min-width: 768px) 33vw, 100vw"
+                    sizes="(min-width: 768px) 384px, 100vw"
                     className="w-full h-full object-cover object-top"
                   />
                 </div>
@@ -162,11 +133,6 @@ export default function AboutPage() {
                   <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-2">
                     {project.category}
                   </p>
-                  {project.isDemo && (
-                    <span className="inline-block mb-2 text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900 px-2 py-0.5 rounded">
-                      Sample design
-                    </span>
-                  )}
                   <h3 className="text-lg font-semibold text-foreground mb-2">
                     {project.title}
                   </h3>
@@ -217,7 +183,7 @@ export default function AboutPage() {
                 href="/book"
                 className="inline-block bg-white text-foreground px-8 py-3.5 rounded-full font-semibold hover:bg-white/90 transition-colors shadow-lg"
               >
-                Book Your Build
+                Book a Free Call
               </Link>
             </div>
           </div>

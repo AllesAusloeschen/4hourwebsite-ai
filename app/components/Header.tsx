@@ -8,7 +8,7 @@ const navLinks = [
   { href: "/pricing", label: "Pricing" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/about", label: "About" },
-  { href: "/book", label: "Book Your Build" },
+  { href: "/book", label: "Book a Free Call" },
 ];
 
 export default function Header() {

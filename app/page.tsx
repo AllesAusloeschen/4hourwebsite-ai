@@ -1,52 +1,35 @@
+import Image from "next/image";
 import Link from "next/link";
+import FinalCta from "./components/FinalCta";
 import SectionHeading from "./components/SectionHeading";
 import PricingCard from "./components/PricingCard";
+import { recentProjects } from "./lib/projects";
 
 const differentiators = [
   {
-    title: "Funnel Architecture",
+    title: "More calls and leads",
     description:
-      "Not just a homepage  - a complete conversion path designed to turn visitors into customers.",
+      "Clear buttons and simple forms make it easy for people to reach you.",
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
       </svg>
     ),
   },
   {
-    title: "Email Segmentation Built In",
+    title: "Easy to find",
     description:
-      "From day one, your email capture tags and sorts subscribers so your marketing actually works.",
+      "Set up so Google knows what you do and where you do it.",
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
       </svg>
     ),
   },
   {
-    title: "Quiz & Lead Capture Systems",
+    title: "Works with your tools",
     description:
-      "Interactive quizzes that qualify leads, tag subscribers, and route them into the right email sequences.",
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
-      </svg>
-    ),
-  },
-  {
-    title: "Customer Journey Mapping",
-    description:
-      "Every page is designed with intent  - because visitors should always know what to do next.",
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
-      </svg>
-    ),
-  },
-  {
-    title: "Real Business Integrations",
-    description:
-      "Stripe, MailerLite, Supabase, Calendly, HubSpot  - your site connects to the tools you actually use.",
+      "Your calendar, email list, and payments can connect to your site.",
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
@@ -54,9 +37,9 @@ const differentiators = [
     ),
   },
   {
-    title: "Analytics & Attribution",
+    title: "Know what's working",
     description:
-      "GA4 + Google Tag Manager, conversion event tracking, and UTM-tagged campaigns wired in from launch  - so you can see which channel actually drives buyers.",
+      "See how many people visit and where they come from. Included with Premium and Advanced.",
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
@@ -69,23 +52,38 @@ const steps = [
   {
     step: "01",
     emoji: "\u{1F4DE}",
-    title: "Schedule a Call",
+    title: "We talk",
     description:
-      "We scope the project, discuss strategy, and identify exactly what your site needs to accomplish.",
+      "Tell me about your business and what you need the site to do.",
   },
   {
     step: "02",
     emoji: "\u{1F6E0}\uFE0F",
-    title: "I Build Your Site",
-    description:
-      "While you keep running your business, I build your entire site.",
+    title: "I build it",
+    description: "You keep running your business while I do the work.",
   },
   {
     step: "03",
     emoji: "\u{1F680}",
-    title: "You Go Live",
+    title: "You go live",
+    description: "You approve it, and your site goes live.",
+  },
+];
+
+const automations = [
+  {
+    title: "Scheduling",
+    description: "Online booking, repeat jobs, and automatic reminders.",
+  },
+  {
+    title: "Getting paid",
     description:
-      "Your production-ready website launches the same day, fully deployed and ready for traffic.",
+      "Invoices that go out on time, card payments, and late reminders.",
+  },
+  {
+    title: "Follow-up",
+    description:
+      "Quick replies to new leads and review requests after the job.",
   },
 ];
 
@@ -98,33 +96,32 @@ export default function Home() {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-24 sm:pt-28 sm:pb-32">
           <div className="max-w-4xl mx-auto text-center animate-fade-in-up">
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1]">
-              Your new website,{" "}
-              <span className="gradient-text">live in 4 hours</span>
+              A website that brings in business.{" "}
+              <span className="gradient-text">
+                Live in as little as 4 hours.
+              </span>
             </h1>
             <p className="mt-6 text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              I build you a custom, modern website starting at $499. No
-              templates. No required subscriptions. No wrestling with Wix or
-              Squarespace. You own everything. And unlike generic page
-              builders, every site I build is a business tool - designed to
-              capture leads and drive results. If you are wondering what that
-              looks like - this site was built by me.
+              I build custom websites that help small businesses get more
+              calls, leads, and sales. You work directly with me, and you own
+              everything.
             </p>
             <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/book"
                 className="btn-primary px-8 py-3.5 rounded-full text-base font-semibold shadow-lg shadow-primary/25"
               >
-                Book Your Build
+                Book a Free Call
               </Link>
               <Link
                 href="/pricing"
                 className="px-8 py-3.5 rounded-full text-base font-semibold border border-border hover:bg-muted transition-colors"
               >
-                View Pricing
+                See Pricing
               </Link>
             </div>
             <p className="mt-6 text-sm text-muted-foreground">
-              Starting at $499 &middot; One-time build, no required subscriptions &middot; You own the code
+              Starting at $499, one time. Hosting and Care is optional.
             </p>
           </div>
         </div>
@@ -134,11 +131,10 @@ export default function Home() {
       <section className="py-20 sm:py-24 bg-muted">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="Why this is different"
             title="Pretty is easy. Effective is rare."
-            description="Most AI website builders just make pretty pages. Every site I build is a business tool  - designed to capture leads, segment audiences, and drive conversions."
+            description="Every site starts with one question: what should it do for your business?"
           />
-          <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {differentiators.map((item, i) => (
               <div
                 key={item.title}
@@ -156,29 +152,86 @@ export default function Home() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
 
-          {/* Recent client work callout */}
-          <div className="mt-16 max-w-4xl mx-auto">
-            <div className="bg-white rounded-2xl border border-border p-8 sm:p-10">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
-                <div>
+      {/* Portfolio Preview */}
+      <section className="py-20 sm:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            title="Recent builds"
+            description="A look at what I've built."
+          />
+          <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+            {recentProjects.map((project) => (
+              <div
+                key={project.title}
+                className="group bg-white rounded-2xl border border-border overflow-hidden card-hover"
+              >
+                <div className="aspect-video bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center overflow-hidden">
+                  <img src={project.screenshot} alt={project.title} className="w-full h-full object-cover object-top" />
+                </div>
+                <div className="p-6">
                   <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-2">
-                    Recent client work
+                    {project.category}
                   </p>
-                  <h3 className="text-xl sm:text-2xl font-bold text-foreground">
-                    fiorellard.com
+                  <h3 className="text-lg font-bold text-foreground mb-2">
+                    {project.title}
                   </h3>
-                  <p className="mt-2 text-sm sm:text-base text-muted-foreground leading-relaxed">
-                    Registered Dietitian authority site. Media features, doctor referral funnel, integrated interactive tools, GA4 + GTM wired in from launch, and a quiz funnel that segments subscribers into 4 personalized email sequences.
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {project.description}
                   </p>
                 </div>
-                <Link
-                  href="/portfolio"
-                  className="inline-flex items-center justify-center px-5 py-2.5 rounded-full text-sm font-semibold border border-border hover:bg-muted transition-colors shrink-0"
-                >
-                  See the case study →
-                </Link>
               </div>
+            ))}
+          </div>
+          <div className="mt-10 text-center">
+            <Link
+              href="/portfolio"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-dark transition-colors"
+            >
+              View all projects
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* About Me */}
+      <section className="py-20 sm:py-24 bg-muted">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row items-center gap-10 md:gap-14">
+            <div className="w-[220px] sm:w-[300px] aspect-square shrink-0 rounded-2xl overflow-hidden border border-border">
+              <Image
+                src="/mathias-dorr.png"
+                alt="Mathias Dorr"
+                width={1254}
+                height={1254}
+                sizes="(min-width: 640px) 300px, 220px"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="text-center md:text-left">
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+                You&apos;ll work with me. Not a sales team.
+              </h2>
+              <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
+                I&apos;m Mathias Dorr. I&apos;ve spent 10 years in customer
+                experience, learning why people buy, why they leave, and what
+                brings them back. I use that on every site I build, and I do
+                the work myself.
+              </p>
+              <Link
+                href="/about"
+                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-dark transition-colors"
+              >
+                More about me
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
+              </Link>
             </div>
           </div>
         </div>
@@ -188,9 +241,7 @@ export default function Home() {
       <section className="py-20 sm:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="Compare"
-            title="How we stack up"
-            description="See how 4HourWebsite compares to traditional agencies and DIY page builders like Wix and Squarespace."
+            title="How it compares"
           />
           <div className="mt-16 overflow-x-auto">
             <table className="w-full min-w-[600px] text-left">
@@ -214,31 +265,27 @@ export default function Home() {
                 {[
                   {
                     label: "Cost",
-                    values: ["$3,000 - $10,000", "$499 to $1,999+", "$16 - $46/mo forever"],
+                    values: ["$3,000 - $10,000", "$499 to $1,999+", "From about $17/month"],
                   },
                   {
                     label: "Timeline",
-                    values: ["6 - 8 weeks", "Live in 4 hours", "You build it yourself"],
+                    values: ["6 - 8 weeks", "As little as 4 hours", "You build it yourself"],
                   },
                   {
                     label: "Custom Design",
                     values: ["Yes", "Yes", "Template-based"],
                   },
                   {
-                    label: "Conversion Strategy",
-                    values: ["Sometimes", "Always", "None"],
-                  },
-                  {
                     label: "Code Ownership",
                     values: ["Varies", "100% yours", "Platform-locked"],
                   },
                   {
-                    label: "Monthly Fees",
-                    values: ["Hosting costs", "Optional, from $25/month", "$16 - $46/mo"],
+                    label: "Ongoing Cost",
+                    values: ["Hosting costs", "Hosting and Care, $199/year (optional)", "From about $17/month"],
                   },
                   {
-                    label: "Headache Level",
-                    values: ["Weeks of revisions", "Done for you", "You figure it out"],
+                    label: "Who does the work",
+                    values: ["Their team", "Me, start to finish", "You"],
                   },
                 ].map((row) => (
                   <tr key={row.label} className="border-b border-border/50">
@@ -266,9 +313,7 @@ export default function Home() {
       <section className="py-20 sm:py-24 bg-muted">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="How it works"
-            title="Three steps. One day."
-            description="No drawn-out timelines. No scope creep. Just results."
+            title="Three simple steps"
           />
           <div className="mt-16 flex flex-col md:flex-row items-center md:items-start justify-center gap-4 md:gap-0">
             {steps.map((item, i) => (
@@ -302,121 +347,59 @@ export default function Home() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Portfolio Preview */}
-      <section className="py-20 sm:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="Portfolio"
-            title="Recent builds"
-            description="Real sites, built for real businesses."
-          />
-          <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
-            {[
-              {
-                title: "fiorellard.com",
-                category: "Authority Site / Dietitian",
-                screenshot: "/portfolio-fiorellard.png",
-                description:
-                  "Registered Dietitian authority site with media features, doctor referral page, and integrated interactive tools.",
-              },
-              {
-                title: "glp1stability.com",
-                category: "Online Program",
-                screenshot: "/portfolio-glp1stability.png",
-                description:
-                  "A site for people on GLP-1 medications, built around a 60-second quiz that gives each visitor a risk profile and a next step.",
-              },
-            ].map((project) => (
-              <div
-                key={project.title}
-                className="group bg-white rounded-2xl border border-border overflow-hidden card-hover"
-              >
-                <div className="aspect-video bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center overflow-hidden">
-                  {project.screenshot ? (
-                    <img src={project.screenshot} alt={project.title} className="w-full h-full object-cover object-top" />
-                  ) : (
-                    <span className="text-muted-foreground text-sm">Screenshot coming soon</span>
-                  )}
-                </div>
-                <div className="p-6">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-2">
-                    {project.category}
-                  </p>
-                  <h3 className="text-lg font-bold text-foreground mb-2">
-                    {project.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {project.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="mt-10 text-center">
-            <Link
-              href="/portfolio"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-dark transition-colors"
-            >
-              View all projects
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </Link>
-          </div>
+          <p className="mt-12 text-center text-sm text-muted-foreground max-w-2xl mx-auto">
+            The 4 hours start once I have your deposit, your photos, and your
+            approved text.
+          </p>
         </div>
       </section>
 
       {/* Pricing Preview */}
-      <section className="py-20 sm:py-24 bg-muted">
+      <section className="py-20 sm:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="Pricing"
-            title="Simple, transparent pricing"
-            description="No hidden fees. One-time build cost. After-launch changes are optional."
+            title="Simple pricing"
+            description="One price for the build. You own everything."
           />
           <div className="mt-16 grid grid-cols-1 lg:grid-cols-3 gap-8 md:max-lg:max-w-xl mx-auto">
             <PricingCard
               name="Starter"
               price="$499"
-              delivery="Delivered in 4 hours"
+              tagline="For a simple, professional site."
+              delivery="Live in 4 hours"
               features={[
                 "Up to 4 pages",
-                "Mobile responsive",
-                "Contact form",
-                "Basic SEO setup",
-                "1 round of revisions",
+                "Looks great on phones",
+                "Contact form that goes to your email",
+                "You write the text, I polish it",
+                "1 round of changes",
               ]}
             />
             <PricingCard
               name="Premium"
               price="$999"
-              delivery="Delivered in 4 hours once you approve the text"
+              tagline="For businesses that want more leads."
+              delivery="Live in 4 hours once you approve the text"
               popular
               features={[
                 "Up to 8 pages",
-                "Everything in Starter",
-                "Copywriting included: I write the text, you approve it",
-                "Email integration",
-                "Custom animations",
-                "Advanced SEO",
-                "Google Analytics 4",
-                "2 rounds of revisions",
+                "Everything in Starter, plus I write the text for you",
+                "Email signup connected to your list",
+                "Google Analytics, so you can see your visitors",
+                "2 rounds of changes",
               ]}
             />
             <PricingCard
               name="Advanced"
               price="From $1,999"
-              delivery="1-3 day delivery"
+              tagline="For sites that do more."
+              delivery="I'll give you the price and timeline before we start"
               features={[
                 "Everything in Premium",
-                "Ecommerce / Stripe",
-                "Database setup",
-                "User authentication",
-                "Custom API integrations",
-                "Quiz funnels",
+                "Online store or payments",
+                "Booking and scheduling",
+                "Customer logins",
+                "Quizzes and automatic emails",
               ]}
             />
           </div>
@@ -432,48 +415,56 @@ export default function Home() {
             </Link>
           </div>
 
-          {/* After Launch */}
+          {/* Hosting and Care */}
           <div className="mt-16 max-w-3xl mx-auto">
             <div className="bg-white rounded-2xl border border-border p-8 sm:p-10 text-center">
-              <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                After your site is live
-              </div>
-              <p className="mt-3 text-lg sm:text-xl text-foreground leading-relaxed">
-                Your site is yours. Host it with me or anywhere you like.
+              <h3 className="text-xl sm:text-2xl font-bold text-foreground">
+                Hosting and Care
+              </h3>
+              <p className="mt-3 text-lg font-semibold text-primary">
+                $199/year, optional
               </p>
-              <p className="mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed">
-                <span className="font-semibold text-foreground">Hosting, $25/month:</span> hosting plus one small change a month. Cancel anytime.
+              <p className="mt-3 text-base text-muted-foreground leading-relaxed">
+                I take care of your website so you don&apos;t have to.
               </p>
-              <p className="mt-2 text-sm sm:text-base text-muted-foreground leading-relaxed">
-                <span className="font-semibold text-foreground">Unlimited updates, $99/month:</span> hosting plus unlimited small updates. Cancel anytime.
+              <p className="mt-2 text-sm text-muted-foreground">
+                First 30 days free
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Final CTA */}
-      <section className="py-20 sm:py-24">
+      {/* Automation */}
+      <section className="py-20 sm:py-24 bg-muted">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="gradient-bg rounded-3xl px-8 py-16 sm:px-16 sm:py-20 text-center text-white">
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
-              Ready to launch?
-            </h2>
-            <p className="mt-4 text-lg text-white/80 max-w-xl mx-auto">
-              Book a quick intake call and your site could be live today.
-              No contracts, no required monthly fees.
-            </p>
-            <div className="mt-8">
-              <Link
-                href="/book"
-                className="inline-block bg-white text-foreground px-8 py-3.5 rounded-full font-semibold hover:bg-white/90 transition-colors shadow-lg"
+          <SectionHeading
+            title="Want less busywork, too?"
+            description="A website brings in the work. I can also help you spend less time managing it. We look at your week, find what eats up your time, and set up simple tools to handle it."
+          />
+          <div className="mt-16 grid grid-cols-1 lg:grid-cols-3 gap-8 md:max-lg:max-w-xl mx-auto">
+            {automations.map((item) => (
+              <div
+                key={item.title}
+                className="relative bg-white rounded-xl border border-border p-6 pl-8"
               >
-                Book Your Build
-              </Link>
-            </div>
+                <div className="absolute left-0 top-6 w-1 h-8 gradient-bg rounded-full" />
+                <h3 className="text-lg font-semibold text-foreground mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            ))}
           </div>
+          <p className="mt-10 text-center text-sm text-muted-foreground">
+            Quoted separately, after we talk about how you work.
+          </p>
         </div>
       </section>
+
+      <FinalCta />
     </>
   );
 }

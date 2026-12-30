@@ -6,6 +6,7 @@ interface PricingCardProps {
   priceNote?: string;
   features: string[];
   delivery: string;
+  tagline?: string;
   popular?: boolean;
   href?: string;
 }
@@ -16,6 +17,7 @@ export default function PricingCard({
   priceNote,
   features,
   delivery,
+  tagline,
   popular = false,
   href = "/book",
 }: PricingCardProps) {
@@ -42,6 +44,15 @@ export default function PricingCard({
         >
           {name}
         </h3>
+        {tagline && (
+          <p
+            className={`mt-1 text-sm ${
+              popular ? "text-white/60" : "text-muted-foreground"
+            }`}
+          >
+            {tagline}
+          </p>
+        )}
         <div className="mt-3 flex items-baseline gap-1">
           <span
             className={`text-4xl font-bold tracking-tight ${
@@ -100,7 +111,7 @@ export default function PricingCard({
             : "btn-primary"
         }`}
       >
-        Book Your Build
+        Book a Free Call
       </Link>
     </div>
   );

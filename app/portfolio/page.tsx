@@ -247,7 +247,7 @@ export default function PortfolioPage() {
                 href="/book"
                 className="inline-block bg-white text-foreground px-8 py-3.5 rounded-full font-semibold hover:bg-white/90 transition-colors shadow-lg"
               >
-                Book Your Build
+                Book a Free Call
               </Link>
             </div>
           </div>

@@ -1,55 +1,88 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import FinalCta from "../components/FinalCta";
 import SectionHeading from "../components/SectionHeading";
 import PricingCard from "../components/PricingCard";
 
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "Simple, transparent pricing for custom-built websites. Starting at $499, one-time build cost, no required subscriptions. Starter, Premium, and Advanced tiers available.",
+    "Simple, transparent pricing for custom-built websites. Starting at $499, one-time build cost. Starter, Premium, and Advanced tiers available.",
   openGraph: {
     title: "Pricing | 4HourWebsite.ai",
     description:
-      "Custom websites starting at $499. One-time build, no required subscriptions. Delivered in 4 hours.",
+      "Custom websites starting at $499. One-time build. Delivered in 4 hours.",
   },
 };
 
 const faqs = [
   {
+    question: "Is it really done in 4 hours?",
+    answer:
+      "Starter and Premium sites are. The clock starts once I have your deposit, your photos, and your approved text. Advanced sites take longer, and I'll give you a timeline first.",
+  },
+  {
     question: "What if I don't like it?",
     answer:
-      "Every tier includes at least one round of revisions. I work closely with you during the intake call to make sure we're aligned on design direction and goals before I start building. The revision process covers layout, content, and style adjustments.",
+      "You see it before it goes live. Starter includes one round of changes and Premium includes two.",
   },
   {
-    question: "What platform is it built on?",
+    question: "Are there any ongoing costs?",
     answer:
-      "Your site is built with Next.js, one of the most popular modern web frameworks used by companies like Netflix, Nike, and Notion. It's hosted on Vercel with automatic SSL, global CDN, and instant deployments.",
-  },
-  {
-    question: "Who owns the code?",
-    answer:
-      "You do  - 100%. You get full access to the GitHub repository containing all your code. You can modify it, move it, or hand it to another developer at any time. No lock-in, ever.",
-  },
-  {
-    question: "Do I pay monthly fees?",
-    answer:
-      "Only if you want me to host it. Hosting is $25 a month, or you can host it yourself. You own the site either way.",
+      "Your domain name is usually $10 to $15 a year. If you want me to look after your site, Hosting and Care is $199 a year after the first 30 days. If you'd rather host it yourself, you'd pay your hosting company directly. If you use outside tools like Mailchimp, you pay them directly too.",
   },
   {
     question: "What if I need changes later?",
     answer:
-      "Optional: $99/month unlimited small updates. Most done same day. Cancel anytime, no contracts, no lock-in. Need ongoing changes? Subscribe. Done? Cancel. No tickets, no portals, no hourly billing. Just send what you need changed and it's handled. You can also update the site yourself through GitHub if you want - you own the code.",
+      "Just send me a message. Small updates are $25 each. For anything bigger, I'll give you a price first.",
   },
   {
     question: "Will the site need updates over time?",
     answer:
-      "Less than you'd think. Sites built on Next.js + Vercel are unusually low-maintenance - most run 1-2 years untouched. When updates are eventually needed (security patches in dependencies, breaking changes in third-party APIs like Stripe or MailerLite, or major framework upgrades every 12-18 months), I handle them as part of the $99/month After Launch subscription. If you want to handle them yourself, the GitHub repo is yours and the deploy pipeline runs automatically - just merge and Vercel ships. The site won't silently rot - I monitor my own builds and flag client sites if a Vercel deploy starts failing.",
+      "Yes, security updates from time to time. Hosting and Care covers them, so you don't have to think about it.",
   },
   {
-    question: "Can you integrate my existing tools?",
+    question: "Do I own my website?",
     answer:
-      "Absolutely. I regularly integrate with Stripe, PayPal, MailerLite, Mailchimp, ConvertKit, HubSpot, Calendly, Airtable, Supabase, Google Analytics, and most modern APIs. If it has an API, I can connect it.",
+      "Yes, all of it. You can move it or hand it to another developer anytime.",
   },
+  {
+    question: "Can you connect the tools I already use?",
+    answer:
+      "Most likely. I work with Stripe, PayPal, Mailchimp, MailerLite, Calendly, Google Analytics, and more. Tell me what you use and I'll let you know before we start.",
+  },
+  {
+    question: "Do you use AI?",
+    answer:
+      "Yes. AI tools help me build faster, which keeps your price down. I plan every site, check the work, and stay your one point of contact.",
+  },
+];
+
+const careIncludes = [
+  "Hosting",
+  "Security updates",
+  "Regular checks that your site and contact form are working",
+  "Repairs if something stops working",
+  "First 30 days free",
+];
+
+const notIncluded = [
+  {
+    label: "Logo design",
+    text: "Bring your own, or I can refer a designer.",
+  },
+  {
+    label: "Photos",
+    text: "Yours work best. I can use free stock photos until you have some.",
+  },
+  {
+    label: "Your domain name",
+    text: "Usually $10 to $15 a year, paid by you.",
+  },
+  {
+    label: "Other tools",
+    text: "You pay providers like Stripe or Mailchimp directly.",
+  },
+  { label: "Ads, blog posts, and ongoing SEO" },
 ];
 
 export default function PricingPage() {
@@ -60,11 +93,10 @@ export default function PricingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center animate-fade-in-up">
             <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">
-              Simple, <span className="gradient-text">transparent</span> pricing
+              Simple <span className="gradient-text">pricing</span>
             </h1>
             <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-              One price. One delivery. No required subscriptions. No surprises.
-              You own everything.
+              One price for the build. You own everything.
             </p>
           </div>
         </div>
@@ -77,97 +109,113 @@ export default function PricingPage() {
             <PricingCard
               name="Starter"
               price="$499"
-              delivery="Delivered in 4 hours"
+              tagline="For a simple, professional site."
+              delivery="Live in 4 hours"
               features={[
                 "Up to 4 pages",
-                "Mobile responsive",
-                "Contact form",
-                "Basic SEO setup (metadata, sitemap, Open Graph)",
-                "Free SSL certificate",
-                "1 round of revisions",
+                "Looks great on phones",
+                "Contact form that goes to your email",
+                "Basic Google setup",
+                "You write the text, I polish it",
+                "1 round of changes",
               ]}
             />
             <PricingCard
               name="Premium"
               price="$999"
-              delivery="Delivered in 4 hours once you approve the text"
+              tagline="For businesses that want more leads."
+              delivery="Live in 4 hours once you approve the text"
               popular
               features={[
                 "Up to 8 pages",
-                "Everything in Starter, plus:",
-                "Copywriting included: I write the text, you approve it",
-                "Email capture (MailerLite, Mailchimp, or ConvertKit)",
-                "Custom animations and interactions",
-                "Advanced SEO optimization",
-                "Google Analytics 4 setup",
-                "2 rounds of revisions",
+                "Everything in Starter, plus I write the text for you",
+                "Email signup connected to your list",
+                "Google Analytics, so you can see your visitors",
+                "Advanced Google setup",
+                "2 rounds of changes",
               ]}
             />
             <PricingCard
               name="Advanced"
               price="From $1,999"
-              delivery="Typical delivery: 1-3 days"
+              tagline="For sites that do more."
+              delivery="I'll give you the price and timeline before we start"
               features={[
-                "Everything in Premium, plus:",
-                "Ecommerce (Stripe or PayPal)",
-                "Database setup (Supabase or Firebase)",
-                "User authentication and login",
-                "Advanced email automation with segmentation",
-                "Custom API integrations",
-                "Booking and scheduling systems",
-                "Quiz funnels with conditional logic",
-                "Final price quoted based on scope",
+                "Everything in Premium",
+                "Online store or payments",
+                "Booking and scheduling",
+                "Customer logins",
+                "Quizzes and automatic emails",
+                "Connections to the other tools you use",
               ]}
             />
           </div>
+          <p className="mt-12 text-center text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+            Half to start, half when you approve the site. Pay by card, Zelle,
+            or check. If I made a mistake, I fix it free. Your deposit is
+            refundable until I start building.
+          </p>
         </div>
       </section>
 
-      {/* After Launch */}
+      {/* Hosting and Care */}
       <section className="py-20 sm:py-24 bg-muted">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
-              After Launch
+          <div className="max-w-2xl mx-auto bg-white rounded-2xl border-2 border-foreground p-8 sm:p-10">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-center">
+              Hosting and Care
             </h2>
-            <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-              Your site is yours. Host it with me or anywhere you like.
+            <p className="mt-4 text-center">
+              <span className="text-4xl font-bold tracking-tight">$199</span>
+              <span className="text-muted-foreground">/year, optional</span>
+            </p>
+            <p className="mt-4 text-lg text-muted-foreground leading-relaxed text-center">
+              I take care of your website so you don&apos;t have to.
+            </p>
+            <ul className="mt-8 space-y-3 max-w-md mx-auto">
+              {careIncludes.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-sm">
+                  <svg
+                    className="w-5 h-5 shrink-0 mt-0.5 text-primary"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span className="text-muted-foreground">{item}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-8 text-base text-foreground leading-relaxed text-center">
+              Need something changed? Small updates are $25 each, like a new
+              photo, new hours, new prices, or a text edit. For anything
+              bigger, I&apos;ll give you a price first.
+            </p>
+            <p className="mt-6 text-xs text-muted-foreground leading-relaxed text-center">
+              Prefer to take care of it yourself? You own the site, and
+              I&apos;ll hand over the files. Repairs don&apos;t cover changes
+              made by someone else or problems with outside tools. Cancel
+              before your next renewal and you won&apos;t be charged again.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="bg-white rounded-2xl border-2 border-foreground p-8 sm:p-10 relative">
-              <div className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-                Hosting
-              </div>
-              <div className="mt-3 flex items-baseline gap-2">
-                <span className="text-4xl font-bold tracking-tight">$25</span>
-                <span className="text-muted-foreground">/ month</span>
-              </div>
-              <p className="mt-4 text-base text-foreground leading-relaxed">
-                Hosting plus one small change a month. Cancel anytime.
-              </p>
-            </div>
-            <div className="bg-white rounded-2xl border-2 border-foreground p-8 sm:p-10 relative">
-              <div className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-                Unlimited updates
-              </div>
-              <div className="mt-3 flex items-baseline gap-2">
-                <span className="text-4xl font-bold tracking-tight">$99</span>
-                <span className="text-muted-foreground">/ month</span>
-              </div>
-              <p className="mt-4 text-base text-foreground leading-relaxed">
-                Hosting plus unlimited small updates. Cancel anytime.
-              </p>
-            </div>
+          {/* Automation Setup */}
+          <div className="mt-20 max-w-3xl mx-auto text-center">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+              Automation Setup
+            </h2>
+            <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
+              Scheduling, invoices, reminders, and follow-up, set up for you
+              using tools made for your type of business. You pay for the tools
+              directly. I&apos;ll quote the setup after we talk.
+            </p>
           </div>
-
-          <p className="mt-10 text-center text-sm text-muted-foreground max-w-2xl mx-auto">
-            No tickets. No portals. No hourly billing. Just send what you need changed and it&apos;s handled.
-          </p>
-          <p className="mt-3 text-center text-xs text-muted-foreground max-w-2xl mx-auto">
-            Small updates = text changes, photo swaps, section tweaks. New pages, new funnels, or new integrations quoted separately.
-          </p>
 
           {/* What's not included */}
           <div className="mt-20 max-w-3xl mx-auto">
@@ -179,38 +227,18 @@ export default function PricingPage() {
                 Honest expectations. These aren&apos;t in the build price - some you may not need, some you&apos;ll source separately. I&apos;ll flag any of these on the intake call if your project requires them.
               </p>
               <ul className="space-y-2 text-sm text-muted-foreground leading-relaxed">
-                <li className="flex gap-2">
-                  <span className="text-foreground">·</span>
-                  <span><strong className="text-foreground">Logo design</strong> - bring your own, or I can refer a designer.</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-foreground">·</span>
-                  <span><strong className="text-foreground">Copywriting</strong> - Copywriting is included with Premium and Advanced. With Starter, I&apos;ll polish the text you give me.</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-foreground">·</span>
-                  <span><strong className="text-foreground">Photography or stock images</strong> - bring your own, or I&apos;ll use free Unsplash / royalty-free placeholders you can replace later.</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-foreground">·</span>
-                  <span><strong className="text-foreground">Custom domain</strong> - typically $10-15/year directly from Cloudflare or your registrar of choice.</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-foreground">·</span>
-                  <span><strong className="text-foreground">Third-party tool fees</strong> - if your build uses Stripe, MailerLite, Calendly, etc., those go directly to those providers (most have generous free tiers).</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-foreground">·</span>
-                  <span><strong className="text-foreground">Ongoing SEO content / blog writing</strong> - structural SEO is included; recurring content production is not.</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-foreground">·</span>
-                  <span><strong className="text-foreground">Paid ad management</strong> - I build the funnel; running and optimizing Meta or Google ads is a different job.</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-foreground">·</span>
-                  <span><strong className="text-foreground">Business formation, trademark, legal</strong> - the site itself doesn&apos;t require these to launch, but if you need them I&apos;ll point you to who does.</span>
-                </li>
+                {notIncluded.map((item) => (
+                  <li key={item.label} className="flex gap-2">
+                    <span className="text-foreground">·</span>
+                    <span>
+                      <strong className="text-foreground">
+                        {item.label}
+                        {item.text && ":"}
+                      </strong>
+                      {item.text && ` ${item.text}`}
+                    </span>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
@@ -243,28 +271,7 @@ export default function PricingPage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-20 sm:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="gradient-bg rounded-3xl px-8 py-16 sm:px-16 sm:py-20 text-center text-white">
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
-              Ready to get started?
-            </h2>
-            <p className="mt-4 text-lg text-white/80 max-w-xl mx-auto">
-              Book a quick intake call and let&apos;s scope your project.
-              Your site could be live today.
-            </p>
-            <div className="mt-8">
-              <Link
-                href="/book"
-                className="inline-block bg-white text-foreground px-8 py-3.5 rounded-full font-semibold hover:bg-white/90 transition-colors shadow-lg"
-              >
-                Book Your Build
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <FinalCta />
     </>
   );
 }
