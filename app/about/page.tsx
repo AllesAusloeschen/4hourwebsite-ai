@@ -13,43 +13,52 @@ export const metadata: Metadata = {
   },
 };
 
-const timeline = [
+const benefits = [
   {
-    period: "10+ Years",
-    title: "WordPress, Showit & Web Design",
+    title: "Your site has a job.",
     description:
-      "Built dozens of websites using WordPress with Thrive Themes (Thrive Architect, Thrive Quiz Builder) and Showit. Experience with hosting and domain platforms including Cloudflare, Bluehost, and GoDaddy. Learned that great websites aren't about code - they're about understanding what makes people take action.",
+      "Before I build anything, we decide what it should do: book calls, collect leads, or sell.",
   },
   {
-    period: "10 Years",
-    title: "CX Ops & Retention",
+    title: "It works with the tools you already use.",
     description:
-      "Deep experience in funnel architecture, quiz design, email segmentation, conversion optimization, and customer journey mapping across DTC and SaaS brands.",
+      "Your email list, calendar, and payments get connected, so leads don't sit in an inbox.",
   },
   {
-    period: "Now",
-    title: "AI-Assisted Websites & Apps",
+    title: "You get it fast.",
     description:
-      "Transitioned to modern development using Claude Code, GitHub, and Vercel. Building not just websites but full web applications - interactive tools with user dashboards, authentication systems, quiz funnels with email segmentation, and ecommerce with Stripe. Combined with a decade of marketing and CX expertise.",
+      "I've been building websites for more than 10 years, and AI tools now let me do in hours what used to take weeks.",
   },
 ];
 
-const skills = [
-  "Funnel Architecture",
-  "Email Segmentation",
-  "Quiz Design",
-  "Conversion Optimization",
-  "Customer Journey Mapping",
-  "Analytics & Attribution",
-  "CX Operations",
-  "Web App Development",
-  "Next.js / React",
-  "Tailwind CSS",
-  "Stripe Integration",
-  "MailerLite / ConvertKit",
-  "Supabase / Firebase",
-  "User Auth & Dashboards",
-  "Vercel Deployment",
+// Copied from the case studies in app/portfolio/page.tsx - keep in sync
+const projects = [
+  {
+    title: "fiorellard.com",
+    category: "Authority Site / Healthcare Professional",
+    url: "https://fiorellard.com",
+    screenshot: "/portfolio-fiorellard.png",
+    description:
+      "Built a multi-page authority site with strategic page architecture: a media features section for credibility, dedicated service pages for each vertical, a doctor referral page (/refer) designed as a lead capture funnel, and integrated interactive tools. Every page was designed with a specific conversion goal in mind.",
+  },
+  {
+    title: "Clearview Dermatology",
+    category: "Sample Build / Medical Practice",
+    url: "https://spec-derm.vercel.app",
+    screenshot: "/portfolio-clearview-derm.png",
+    isDemo: true,
+    description:
+      "Clean, calm authority design built around a sage palette that signals medical trust without feeling sterile. Separate service pages for medical vs cosmetic dermatology, patient testimonial layout, a frictionless contact/booking flow, and local SEO structure ready to target a specific metro market.",
+  },
+  {
+    title: "Summit Physical Therapy",
+    category: "Sample Build / Local Service Business",
+    url: "https://spec-physio.vercel.app",
+    screenshot: "/portfolio-summit-physio.png",
+    isDemo: true,
+    description:
+      "Bold navy-and-orange design that stands out from generic healthcare templates. Evidence-based messaging positioned against the chain-clinic norm, dedicated service pages for each treatment area, and a hero-level booking CTA that repeats throughout the site so no page is a dead end.",
+  },
 ];
 
 export default function AboutPage() {
@@ -68,11 +77,18 @@ export default function AboutPage() {
                 <span className="gradient-text">That&apos;s the point.</span>
               </h1>
               <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-                I&apos;m Mathias Dorr - a business person who happens to build
-                websites. Based in Florida, I use AI tools to build faster and
-                cheaper than agencies - and my CX background means every site
-                actually converts. Every single project is built by me
-                personally. No outsourcing, no subcontractors, no handoffs.
+                You don&apos;t need a programmer. You need a website that brings
+                in business. I&apos;ve spent 10 years in customer experience,
+                learning why people buy, why they leave, and what brings them
+                back. I use that to build your site, usually in a day, for a lot
+                less than an agency charges.
+              </p>
+              <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
+                You&apos;ll work directly with me from the first call to launch.
+                Nothing gets outsourced.
+              </p>
+              <p className="mt-6 text-sm text-muted-foreground">
+                Mathias Dorr, Florida
               </p>
             </div>
             <div className="flex justify-center">
@@ -131,22 +147,19 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Timeline */}
+      {/* What That Means */}
       <section className="py-20 sm:py-24 bg-muted">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mb-12 text-center">
-            The journey
+            What that means for you
           </h2>
           <div className="space-y-8">
-            {timeline.map((item) => (
+            {benefits.map((item) => (
               <div
-                key={item.period}
+                key={item.title}
                 className="relative bg-white rounded-xl border border-border p-6 pl-8"
               >
                 <div className="absolute left-0 top-6 w-1 h-8 gradient-bg rounded-full" />
-                <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-1">
-                  {item.period}
-                </p>
                 <h3 className="text-lg font-semibold text-foreground mb-2">
                   {item.title}
                 </h3>
@@ -159,20 +172,48 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Skills */}
+      {/* Recent Work */}
       <section className="py-20 sm:py-24">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mb-8">
-            What I bring to every build
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mb-12 text-center">
+            Recent work
           </h2>
-          <div className="flex flex-wrap justify-center gap-3">
-            {skills.map((skill) => (
-              <span
-                key={skill}
-                className="px-4 py-2 bg-muted border border-border rounded-full text-sm font-medium text-foreground"
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {projects.map((project) => (
+              <a
+                key={project.title}
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-white rounded-2xl border border-border overflow-hidden card-hover"
               >
-                {skill}
-              </span>
+                <div className="aspect-video overflow-hidden border-b border-border">
+                  <Image
+                    src={project.screenshot}
+                    alt={`${project.title} screenshot`}
+                    width={1440}
+                    height={900}
+                    sizes="(min-width: 768px) 33vw, 100vw"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <div className="p-6">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-2">
+                    {project.category}
+                  </p>
+                  {project.isDemo && (
+                    <span className="inline-block mb-2 text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900 px-2 py-0.5 rounded">
+                      Demo build  -  not a real client
+                    </span>
+                  )}
+                  <h3 className="text-lg font-semibold text-foreground mb-2">
+                    {project.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {project.description}
+                  </p>
+                </div>
+              </a>
             ))}
           </div>
         </div>
