@@ -73,7 +73,7 @@ export default function PricingPage() {
       {/* Pricing Cards */}
       <section className="py-20 sm:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-xl lg:max-w-5xl mx-auto">
             <PricingCard
               name="Starter"
               price="$499"

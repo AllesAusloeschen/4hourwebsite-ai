@@ -110,18 +110,18 @@ export default function AboutPage() {
 
       {/* What That Means */}
       <section className="py-20 sm:py-24 bg-muted">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mb-12 text-center">
             What that means for you
           </h2>
-          <div className="space-y-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 md:max-lg:max-w-xl mx-auto">
             {benefits.map((item) => (
               <div
                 key={item.title}
                 className="relative bg-white rounded-xl border border-border p-6 pl-8"
               >
                 <div className="absolute left-0 top-6 w-1 h-8 gradient-bg rounded-full" />
-                <h3 className="text-lg font-semibold text-foreground mb-2">
+                <h3 className="text-lg lg:text-base font-semibold text-foreground mb-2">
                   {item.title}
                 </h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
@@ -139,7 +139,7 @@ export default function AboutPage() {
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mb-12 text-center">
             Recent work
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 md:max-lg:max-w-xl mx-auto">
             {projects.map((project) => (
               <a
                 key={project.title}

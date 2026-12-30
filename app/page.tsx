@@ -138,7 +138,7 @@ export default function Home() {
             title="Pretty is easy. Effective is rare."
             description="Most AI website builders just make pretty pages. Every site I build is a business tool  - designed to capture leads, segment audiences, and drive conversions."
           />
-          <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {differentiators.map((item, i) => (
               <div
                 key={item.title}
@@ -322,6 +322,13 @@ export default function Home() {
                 description:
                   "Registered Dietitian authority site with media features, doctor referral page, and integrated interactive tools.",
               },
+              {
+                title: "glp1stability.com",
+                category: "Online Program",
+                screenshot: "/portfolio-glp1stability.png",
+                description:
+                  "A site for people on GLP-1 medications, built around a 60-second quiz that gives each visitor a risk profile and a next step.",
+              },
             ].map((project) => (
               <div
                 key={project.title}
@@ -370,7 +377,7 @@ export default function Home() {
             title="Simple, transparent pricing"
             description="No hidden fees. One-time build cost. After-launch changes are optional."
           />
-          <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="mt-16 grid grid-cols-1 lg:grid-cols-3 gap-8 md:max-lg:max-w-xl mx-auto">
             <PricingCard
               name="Starter"
               price="$499"
