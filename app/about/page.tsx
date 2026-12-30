@@ -62,7 +62,6 @@ export default function AboutPage() {
               </p>
               <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
                 You&apos;ll work directly with me from the first call to launch.
-                Nothing gets outsourced.
               </p>
               <p className="mt-6 text-sm text-muted-foreground">
                 Mathias Dorr, Florida

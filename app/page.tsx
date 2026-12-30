@@ -321,8 +321,7 @@ export default function Home() {
               <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
                 I&apos;m Mathias Dorr. I&apos;ve spent 10 years in customer
                 experience, learning why people buy, why they leave, and what
-                brings them back. I use that on every site I build, and I do
-                the work myself.
+                brings them back. I use that on every site I build.
               </p>
               <Link
                 href="/about"
@@ -385,8 +384,8 @@ export default function Home() {
                     values: ["Hosting costs", "Hosting and Care, $199/year (optional)", "From about $17/month"],
                   },
                   {
-                    label: "Who does the work",
-                    values: ["Their team", "Me, start to finish", "You"],
+                    label: "Who you deal with",
+                    values: ["An agency team", "Me, from first call to launch", "No one. You build it."],
                   },
                 ].map((row) => (
                   <tr key={row.label} className="border-b border-border/50">
