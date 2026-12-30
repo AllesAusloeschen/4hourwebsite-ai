@@ -78,7 +78,7 @@ const steps = [
     emoji: "\u{1F6E0}\uFE0F",
     title: "I Build Your Site",
     description:
-      "While you keep running your business, I build your entire site using AI-assisted development.",
+      "While you keep running your business, I build your entire site.",
   },
   {
     step: "03",
@@ -125,30 +125,6 @@ export default function Home() {
             </div>
             <p className="mt-6 text-sm text-muted-foreground">
               Starting at $499 &middot; One-time build, no required subscriptions &middot; You own the code
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Founder Story */}
-      <section className="py-20 sm:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center animate-fade-in-up">
-            <div className="inline-flex items-center gap-2 bg-primary/5 text-primary px-4 py-1.5 rounded-full text-sm font-medium mb-6">
-              The honest truth
-            </div>
-            <blockquote className="text-xl sm:text-2xl font-medium leading-relaxed text-foreground/90">
-              &ldquo;I&rsquo;m not a programmer. I&rsquo;m a business person
-              who happens to build websites. I use AI tools to build faster
-              and cheaper than agencies - and my CX background means every
-              site{" "}
-              <span className="gradient-text font-bold">
-                actually converts
-              </span>
-              . Pretty is easy. Effective is rare.&rdquo;
-            </blockquote>
-            <p className="mt-6 text-muted-foreground">
-               - Mathias Dorr, Founder
             </p>
           </div>
         </div>
@@ -238,7 +214,7 @@ export default function Home() {
                 {[
                   {
                     label: "Cost",
-                    values: ["$3,000 - $10,000", "$499 - $799+", "$16 - $46/mo forever"],
+                    values: ["$3,000 - $10,000", "$499 to $1,999+", "$16 - $46/mo forever"],
                   },
                   {
                     label: "Timeline",
@@ -258,7 +234,7 @@ export default function Home() {
                   },
                   {
                     label: "Monthly Fees",
-                    values: ["Hosting costs", "Free forever", "$16 - $46/mo"],
+                    values: ["Hosting costs", "Optional, from $25/month", "$16 - $46/mo"],
                   },
                   {
                     label: "Headache Level",
@@ -392,7 +368,7 @@ export default function Home() {
           <SectionHeading
             eyebrow="Pricing"
             title="Simple, transparent pricing"
-            description="No hidden fees. One-time build cost. After-launch changes are optional and pay-as-you-go."
+            description="No hidden fees. One-time build cost. After-launch changes are optional."
           />
           <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
             <PricingCard
@@ -400,22 +376,22 @@ export default function Home() {
               price="$499"
               delivery="Delivered in 4 hours"
               features={[
-                "Up to 8 pages",
+                "Up to 4 pages",
                 "Mobile responsive",
                 "Contact form",
                 "Basic SEO setup",
-                "Free hosting on Vercel",
                 "1 round of revisions",
               ]}
             />
             <PricingCard
               name="Premium"
-              price="$799"
-              delivery="Delivered in 4 hours"
+              price="$999"
+              delivery="Delivered in 4 hours once you approve the text"
               popular
               features={[
-                "Up to 16 pages",
+                "Up to 8 pages",
                 "Everything in Starter",
+                "Copywriting included: I write the text, you approve it",
                 "Email integration",
                 "Custom animations",
                 "Advanced SEO",
@@ -425,8 +401,7 @@ export default function Home() {
             />
             <PricingCard
               name="Advanced"
-              price="$1,199"
-              priceNote="starting at"
+              price="From $1,999"
               delivery="1-3 day delivery"
               features={[
                 "Everything in Premium",
@@ -457,53 +432,15 @@ export default function Home() {
                 After your site is live
               </div>
               <p className="mt-3 text-lg sm:text-xl text-foreground leading-relaxed">
-                Optional: <span className="font-semibold">$99/month unlimited small updates</span>. Most done same day. Cancel anytime, no contracts, no lock-in. Need ongoing changes? Subscribe. Done? Cancel.
+                Your site is yours. Host it with me or anywhere you like.
+              </p>
+              <p className="mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed">
+                <span className="font-semibold text-foreground">Hosting, $25/month:</span> hosting plus one small change a month. Cancel anytime.
+              </p>
+              <p className="mt-2 text-sm sm:text-base text-muted-foreground leading-relaxed">
+                <span className="font-semibold text-foreground">Unlimited updates, $99/month:</span> hosting plus unlimited small updates. Cancel anytime.
               </p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="py-20 sm:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="Testimonials"
-            title="What clients are saying"
-          />
-          <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[1, 2, 3].map((i) => (
-              <div
-                key={i}
-                className="bg-white rounded-2xl border border-border p-8"
-              >
-                <div className="flex gap-1 mb-4">
-                  {[...Array(5)].map((_, j) => (
-                    <svg
-                      key={j}
-                      className="w-5 h-5 text-amber-400"
-                      fill="currentColor"
-                      viewBox="0 0 20 20"
-                    >
-                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                    </svg>
-                  ))}
-                </div>
-                <p className="text-muted-foreground text-sm leading-relaxed italic">
-                  &ldquo;Testimonial coming soon. This space is reserved for
-                  real client feedback.&rdquo;
-                </p>
-                <div className="mt-4 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-muted" />
-                  <div>
-                    <p className="text-sm font-semibold text-foreground">
-                      Client Name
-                    </p>
-                    <p className="text-xs text-muted-foreground">Business</p>
-                  </div>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </section>

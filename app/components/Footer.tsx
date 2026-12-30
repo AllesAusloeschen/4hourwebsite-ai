@@ -10,8 +10,8 @@ export default function Footer() {
               <span className="text-primary-light">4Hour</span>Website
             </Link>
             <p className="mt-3 text-white/60 text-sm max-w-md leading-relaxed">
-              Custom-built, AI-assisted websites for professionals and small
-              business owners. Live in 4 hours, starting at $499.
+              Custom websites for small businesses. Live in as little as 4
+              hours, starting at $499.
             </p>
           </div>
           <div>

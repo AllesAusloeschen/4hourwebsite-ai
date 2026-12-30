@@ -13,12 +13,25 @@ export const metadata: Metadata = {
   },
 };
 
-const caseStudies = [
+type CaseStudy = {
+  title: string;
+  url: string;
+  screenshot: string;
+  category?: string;
+  description?: string;
+  isDemo?: boolean;
+  challenge?: string;
+  solution?: string;
+  highlights?: string[];
+};
+
+const caseStudies: CaseStudy[] = [
   {
     title: "fiorellard.com",
     category: "Authority Site / Healthcare Professional",
     url: "https://fiorellard.com",
     screenshot: "/portfolio-fiorellard.png",
+    description: "Built for my partner's nutrition practice.",
     challenge:
       "Fiorella DiCarlo, a Registered Dietitian, needed a professional authority site that would showcase her media features, explain her services, and create a doctor referral funnel  - all while positioning her as a thought leader in GLP-1 nutrition and menopause wellness.",
     solution:
@@ -31,6 +44,13 @@ const caseStudies = [
       "SEO-optimized for healthcare keywords",
       "Mobile-responsive across all devices",
     ],
+  },
+  {
+    title: "glp1stability.com",
+    url: "https://glp1stability.com",
+    screenshot: "/portfolio-glp1stability.png",
+    description:
+      "A site for people on GLP-1 medications, built around a 60-second quiz that gives each visitor a risk profile and a next step. Also built for my partner's practice.",
   },
   {
     title: "Clearview Dermatology",
@@ -80,16 +100,15 @@ export default function PortfolioPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center animate-fade-in-up">
             <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">
-              Real sites for{" "}
-              <span className="gradient-text">real businesses</span>
+              Recent <span className="gradient-text">work</span>
             </h1>
             <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
               Every project starts with strategy. These aren&apos;t just
               pretty pages  - they&apos;re business tools designed to convert.
             </p>
             <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-              A mix of real client work and sample builds. Demo builds are labeled.
-              They show what&apos;s possible for a given industry  -  not fabricated engagements.
+              Live sites I&apos;ve built, plus sample designs that show
+              what&apos;s possible for your industry.
             </p>
           </div>
         </div>
@@ -121,12 +140,14 @@ export default function PortfolioPage() {
               {/* Details */}
               <div className={`${index % 2 === 1 ? "lg:order-1" : ""}`}>
                 <div className="flex flex-wrap items-center gap-2 mb-2">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-primary">
-                    {study.category}
-                  </p>
+                  {study.category && (
+                    <p className="text-xs font-semibold uppercase tracking-widest text-primary">
+                      {study.category}
+                    </p>
+                  )}
                   {study.isDemo && (
                     <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900 px-2 py-0.5 rounded">
-                      Demo build  -  not a real client
+                      Sample design
                     </span>
                   )}
                 </div>
@@ -134,6 +155,13 @@ export default function PortfolioPage() {
                   {study.title}
                 </h2>
 
+                {study.description && (
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-6">
+                    {study.description}
+                  </p>
+                )}
+
+                {study.challenge && (
                 <div className="space-y-4 mb-6">
                   <div>
                     <h3 className="text-sm font-semibold text-foreground mb-1">
@@ -152,7 +180,9 @@ export default function PortfolioPage() {
                     </p>
                   </div>
                 </div>
+                )}
 
+                {study.highlights && (
                 <div className="mb-6">
                   <h3 className="text-sm font-semibold text-foreground mb-3">
                     Key Features
@@ -181,6 +211,7 @@ export default function PortfolioPage() {
                     ))}
                   </ul>
                 </div>
+                )}
 
                 {study.url !== "#" && (
                   <a
@@ -198,15 +229,6 @@ export default function PortfolioPage() {
               </div>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* More coming */}
-      <section className="py-16 bg-muted">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-muted-foreground text-sm">
-            More case studies coming soon. Every project adds to the portfolio.
-          </p>
         </div>
       </section>
 

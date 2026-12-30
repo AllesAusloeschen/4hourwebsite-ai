@@ -5,11 +5,11 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Meet Mathias Dorr  - CX operations professional, not a coder. 10+ years in WordPress, now building modern sites with Claude Code and Vercel. The honest story behind 4HourWebsite.ai.",
+    "Meet Mathias Dorr  - CX operations professional, not a coder. 10+ years in WordPress, now building modern sites. The honest story behind 4HourWebsite.ai.",
   openGraph: {
     title: "About | 4HourWebsite.ai",
     description:
-      "Meet Mathias Dorr. CX operations professional turned AI-assisted web developer.",
+      "Meet Mathias Dorr. CX operations professional turned web developer.",
   },
 };
 
@@ -106,47 +106,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* The Honest Story */}
-      <section className="py-20 sm:py-24">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mb-8">
-            The honest story
-          </h2>
-          <div className="prose prose-lg text-muted-foreground space-y-5 leading-relaxed">
-            <p>
-              The tools to build modern websites exist for anyone willing to
-              learn. But knowing <em>what</em> to build and <em>how</em> to
-              structure it so it actually works for your business - that is a
-              completely different skill.
-            </p>
-            <p>
-              Most people who try end up with pretty pages that do not do
-              anything. They look great in a screenshot but do not capture
-              leads, do not convert visitors, and do not integrate with the
-              tools the business actually runs on.
-            </p>
-            <p>
-              That is where my background matters. After 10+ years building
-              websites and 10 years in CX operations and retention across DTC
-              and ecommerce brands, I understand what makes websites{" "}
-              <em>work</em>. Not just look good - but actually capture leads,
-              segment audiences, qualify prospects, and drive conversions.
-            </p>
-            <p>
-              I genuinely love doing this work. Building something from a blank
-              screen and watching it go live the same day never gets old. That
-              energy shows up in every project.
-            </p>
-            <p>
-              So why pay me instead of figuring it out yourself? Because
-              you are busy running your business. And even if you learned the
-              tools, you would still need the decade of marketing and
-              conversion thinking that goes into every page I build.
-            </p>
-          </div>
-        </div>
-      </section>
-
       {/* What That Means */}
       <section className="py-20 sm:py-24 bg-muted">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -203,7 +162,7 @@ export default function AboutPage() {
                   </p>
                   {project.isDemo && (
                     <span className="inline-block mb-2 text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900 px-2 py-0.5 rounded">
-                      Demo build  -  not a real client
+                      Sample design
                     </span>
                   )}
                   <h3 className="text-lg font-semibold text-foreground mb-2">

@@ -8,7 +8,7 @@ import { useState, type FormEvent } from "react";
 // using generateMetadata in a server wrapper. For simplicity, we'll
 // move metadata to a separate file.
 
-const tiers = ["Starter ($499)", "Premium ($799)", "Advanced ($1,199+)"];
+const tiers = ["Starter ($499)", "Premium ($999)", "Advanced (from $1,999)"];
 
 export default function BookPage() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -27,10 +27,8 @@ export default function BookPage() {
         : "#";
 
       if (!formspreeId) {
-        // Demo mode — simulate success
-        await new Promise((resolve) => setTimeout(resolve, 1000));
-        setStatus("success");
-        form.reset();
+        // No form endpoint configured: show an error instead of a false success
+        setStatus("error");
         return;
       }
 
@@ -65,7 +63,7 @@ export default function BookPage() {
               I&apos;ll get back to you within 24 hours with a plan.
             </p>
             <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-              After launch: you own everything. Optional <span className="font-semibold">$99/month unlimited small updates</span> if you want changes handled for you. Cancel anytime.
+              Your site is yours. Host it with me or anywhere you like. <span className="font-semibold">Hosting, $25/month:</span> hosting plus one small change a month. <span className="font-semibold">Unlimited updates, $99/month:</span> hosting plus unlimited small updates. Cancel anytime.
             </p>
           </div>
         </div>
@@ -135,6 +133,39 @@ export default function BookPage() {
                       required
                       className="w-full rounded-xl border border-border px-4 py-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors"
                       placeholder="Jane Smith"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="email"
+                      className="block text-sm font-medium text-foreground mb-1.5"
+                    >
+                      Email *
+                    </label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      required
+                      className="w-full rounded-xl border border-border px-4 py-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors"
+                      placeholder="jane@example.com"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="phone"
+                      className="block text-sm font-medium text-foreground mb-1.5"
+                    >
+                      Phone (optional)
+                    </label>
+                    <input
+                      type="tel"
+                      id="phone"
+                      name="phone"
+                      className="w-full rounded-xl border border-border px-4 py-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors"
+                      placeholder="(555) 123-4567"
                     />
                   </div>
 

@@ -23,7 +23,7 @@ const faqs = [
   {
     question: "What platform is it built on?",
     answer:
-      "Your site is built with Next.js, one of the most popular modern web frameworks used by companies like Netflix, Nike, and Notion. It's hosted for free on Vercel with automatic SSL, global CDN, and instant deployments.",
+      "Your site is built with Next.js, one of the most popular modern web frameworks used by companies like Netflix, Nike, and Notion. It's hosted on Vercel with automatic SSL, global CDN, and instant deployments.",
   },
   {
     question: "Who owns the code?",
@@ -33,7 +33,7 @@ const faqs = [
   {
     question: "Do I pay monthly fees?",
     answer:
-      "No. Hosting on Vercel is free for most sites. You pay once for the build and that's it. The only ongoing costs would be third-party services you choose to use (like a custom domain, email marketing tool, etc.).",
+      "Only if you want me to host it. Hosting is $25 a month, or you can host it yourself. You own the site either way.",
   },
   {
     question: "What if I need changes later?",
@@ -79,23 +79,23 @@ export default function PricingPage() {
               price="$499"
               delivery="Delivered in 4 hours"
               features={[
-                "Up to 8 pages",
+                "Up to 4 pages",
                 "Mobile responsive",
                 "Contact form",
                 "Basic SEO setup (metadata, sitemap, Open Graph)",
-                "Free hosting on Vercel",
                 "Free SSL certificate",
                 "1 round of revisions",
               ]}
             />
             <PricingCard
               name="Premium"
-              price="$799"
-              delivery="Delivered in 4 hours"
+              price="$999"
+              delivery="Delivered in 4 hours once you approve the text"
               popular
               features={[
-                "Up to 16 pages",
+                "Up to 8 pages",
                 "Everything in Starter, plus:",
+                "Copywriting included: I write the text, you approve it",
                 "Email capture (MailerLite, Mailchimp, or ConvertKit)",
                 "Custom animations and interactions",
                 "Advanced SEO optimization",
@@ -105,8 +105,7 @@ export default function PricingPage() {
             />
             <PricingCard
               name="Advanced"
-              price="$1,199"
-              priceNote="starting at"
+              price="From $1,999"
               delivery="Typical delivery: 1-3 days"
               features={[
                 "Everything in Premium, plus:",
@@ -132,21 +131,33 @@ export default function PricingPage() {
               After Launch
             </h2>
             <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-              Your site is yours. The build is one-time, hosting is free, and any changes after launch are optional and pay-as-you-go.
+              Your site is yours. Host it with me or anywhere you like.
             </p>
           </div>
 
-          <div className="max-w-2xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="bg-white rounded-2xl border-2 border-foreground p-8 sm:p-10 relative">
               <div className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-                Unlimited
+                Hosting
+              </div>
+              <div className="mt-3 flex items-baseline gap-2">
+                <span className="text-4xl font-bold tracking-tight">$25</span>
+                <span className="text-muted-foreground">/ month</span>
+              </div>
+              <p className="mt-4 text-base text-foreground leading-relaxed">
+                Hosting plus one small change a month. Cancel anytime.
+              </p>
+            </div>
+            <div className="bg-white rounded-2xl border-2 border-foreground p-8 sm:p-10 relative">
+              <div className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+                Unlimited updates
               </div>
               <div className="mt-3 flex items-baseline gap-2">
                 <span className="text-4xl font-bold tracking-tight">$99</span>
                 <span className="text-muted-foreground">/ month</span>
               </div>
               <p className="mt-4 text-base text-foreground leading-relaxed">
-                Optional: <span className="font-semibold">$99/month unlimited small updates</span>. Most done same day. Cancel anytime, no contracts, no lock-in. Need ongoing changes? Subscribe. Done? Cancel.
+                Hosting plus unlimited small updates. Cancel anytime.
               </p>
             </div>
           </div>
@@ -174,7 +185,7 @@ export default function PricingPage() {
                 </li>
                 <li className="flex gap-2">
                   <span className="text-foreground">·</span>
-                  <span><strong className="text-foreground">Copywriting</strong> - I&apos;ll polish what you give me. Full from-scratch copywriting is a separate scope.</span>
+                  <span><strong className="text-foreground">Copywriting</strong> - Copywriting is included with Premium and Advanced. With Starter, I&apos;ll polish the text you give me.</span>
                 </li>
                 <li className="flex gap-2">
                   <span className="text-foreground">·</span>

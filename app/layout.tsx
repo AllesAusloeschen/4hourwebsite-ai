@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s | 4HourWebsite.ai",
   },
   description:
-    "Custom-built, AI-assisted websites for professionals and small business owners. Conversion-optimized, modern, and live in 4 hours. Starting at $499.",
+    "Custom websites for small businesses. Live in as little as 4 hours, starting at $499.",
   metadataBase: new URL("https://4hourwebsite.ai"),
   openGraph: {
     type: "website",
@@ -32,13 +32,13 @@ export const metadata: Metadata = {
     siteName: "4HourWebsite.ai",
     title: "4HourWebsite.ai | Custom Websites, Live in 4 Hours",
     description:
-      "Custom-built, AI-assisted websites for professionals and small business owners. Conversion-optimized, modern, and live in 4 hours. Starting at $499.",
+      "Custom websites for small businesses. Live in as little as 4 hours, starting at $499.",
   },
   twitter: {
     card: "summary_large_image",
     title: "4HourWebsite.ai | Custom Websites, Live in 4 Hours",
     description:
-      "Custom-built, AI-assisted websites for professionals and small business owners. Live in 4 hours. Starting at $499.",
+      "Custom websites for small businesses. Live in as little as 4 hours, starting at $499.",
   },
   robots: {
     index: true,
